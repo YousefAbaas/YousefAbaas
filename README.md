@@ -1,16 +1,120 @@
-## Hi there 👋
+# Yousef Abbas
 
-<!--
-**YousefAbaas/YousefAbaas** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+### Flutter Developer | Dart | Django | REST APIs
 
-Here are some ideas to get you started:
+Software engineering student and Flutter developer focused on building reliable, maintainable mobile applications.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I enjoy working across the full development cycle ? from UI implementation and API integration to testing, debugging, CI/CD, and documentation.
+
+Currently focused on strengthening my software engineering skills and preparing for opportunities in the German software industry.
+
+---
+
+## Technical Focus
+
+**Mobile Development**
+- Flutter
+- Dart
+- Riverpod
+- GetX
+- GoRouter
+
+**Backend & APIs**
+- Django
+- Django REST Framework
+- REST APIs
+- JWT Authentication
+- HTTP integrations
+
+**Testing & Quality**
+- Flutter unit and widget testing
+- API testing
+- Static analysis
+- GitHub Actions
+- CI/CD
+
+**Tools**
+- Git & GitHub
+- Android Studio
+- VS Code
+- Figma
+- OpenStreetMap
+
+---
+
+## Featured Engineering Work
+
+### Besser Bahn
+
+Open-source contribution to a Flutter railway application for Germany.
+
+My contributions focused on:
+
+- Migrating and stabilizing the application on **Flutter 3.44.3**
+- Improving **DB/Vendo API integration**, including journey and price parsing
+- Improving upstream HTTP error handling and route-calculation resilience
+- Adding automated **Flutter analysis and test execution with GitHub Actions**
+- Maintaining and extending automated tests across journey search, transfers, rerouting, station search, and ticket-related functionality
+
+The repository includes automated CI validation and a documented engineering contribution history.
+
+**Repository:** https://github.com/YousefAbaas/Besser-Bahn
+
+---
+
+### Aidora
+
+Humanitarian mobile application designed to connect displaced people with local humanitarian organizations and services.
+
+Key areas include:
+
+- Flutter mobile application
+- Arabic-first user experience
+- Organization and refugee workflows
+- Django REST backend
+- JWT authentication
+- Maps and location-based services
+- Local data persistence
+- Notifications and communication features
+
+**GitHub:** https://github.com/YousefAbaas
+
+---
+
+## Engineering Approach
+
+I value:
+
+- Clean and maintainable code
+- Meaningful Git history
+- Automated testing
+- Reliable API integrations
+- Reproducible development environments
+- Clear documentation
+- Incremental and reviewable changes
+
+I prefer understanding an existing codebase before changing it, validating changes with tests and static analysis, and keeping commits focused and understandable.
+
+---
+
+## Currently
+
+- Improving my Flutter and Dart expertise
+- Building production-oriented mobile applications
+- Expanding my backend and API engineering skills with Django
+- Learning more about software testing and CI/CD
+- Preparing for software engineering opportunities in Germany
+
+---
+
+## Contact
+
+**GitHub:** https://github.com/YousefAbaas
+
+**LinkedIn:** https://www.linkedin.com/in/yousef-abbas-9716b9202/
+
+---
+
+### Open to opportunities in Germany
+
+Interested in **Flutter / Mobile Development** and software engineering roles where I can contribute to a professional engineering team while continuing to grow.
