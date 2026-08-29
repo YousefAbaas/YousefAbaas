@@ -1,12 +1,13 @@
 # Yousef Abbas
 
-### Flutter Developer | Dart | Django | REST APIs
+###Flutter Developer | Dart | Django | REST APIs
 
-Software engineering student and Flutter developer focused on building reliable, maintainable mobile applications.
+Software engineering student and Flutter developer focused on building reliable, maintainable, and production-oriented mobile applications.
 
-I enjoy working across the full development cycle ? from UI implementation and API integration to testing, debugging, CI/CD, and documentation.
+I enjoy working across the full development cycle — from UI implementation and API integration to testing, debugging, CI/CD, and technical documentation.
 
-Currently focused on strengthening my software engineering skills and preparing for opportunities in the German software industry.
+Currently strengthening my software engineering skills across mobile and backend development, with a particular focus on Flutter, Django, API reliability, and software quality.
+
 
 ---
 
