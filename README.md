@@ -77,7 +77,7 @@ Key areas include:
 - Local data persistence
 - Notifications and communication features
 
-**GitHub:** https://github.com/YousefAbaas
+**GitHub:** https://github.com/YousefAbaas/Aidora
 
 ---
 
