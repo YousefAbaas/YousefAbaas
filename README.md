@@ -79,8 +79,8 @@ Key engineering areas include:
 * CI/CD, automated testing, and Sentry monitoring
 * Android release distributed through GitHub Releases
 
-**GitHub:** https://github.com/YousefAbaas/Aidora
-**Android Release:** https://github.com/YousefAbaas/Aidora/releases
+[GitHub Repository](https://github.com/YousefAbaas/Aidora) · [Android Release](https://github.com/YousefAbaas/Aidora/releases)
+
 -----
 
 ## Engineering Approach
