@@ -64,22 +64,24 @@ The repository includes automated CI validation and a documented engineering con
 
 ### Aidora
 
-Humanitarian mobile application designed to connect displaced people with local humanitarian organizations and services.
+Humanitarian mobile platform designed to connect displaced people with local humanitarian organizations and services.
 
-Key areas include:
+Built as an end-to-end Flutter + Django system, with a production-deployed REST API and an installable Android release.
 
-- Flutter mobile application
-- Arabic-first user experience
-- Organization and refugee workflows
-- Django REST backend
-- JWT authentication
-- Maps and location-based services
-- Local data persistence
-- Notifications and communication features
+Key engineering areas include:
+
+* Flutter mobile application with an Arabic-first user experience
+* Django REST Framework backend and PostgreSQL
+* JWT authentication and role-based authorization
+* Humanitarian service-request workflows across refugees, organizations, and volunteers
+* Maps and location-based services
+* Production deployment with HTTPS, PostgreSQL SSL/TLS, API throttling, and secure configuration
+* CI/CD, automated testing, and Sentry monitoring
+* Android release distributed through GitHub Releases
 
 **GitHub:** https://github.com/YousefAbaas/Aidora
-
----
+**Android Release:** https://github.com/YousefAbaas/Aidora/releases
+-----
 
 ## Engineering Approach
 
