@@ -1,122 +1,79 @@
 # Yousef Abbas
 
-### Flutter Developer | Dart | Django | REST APIs
+**Informatics Engineering Student · Software Engineering · Flutter & Backend Development**
 
-Software engineering student and Flutter developer focused on building reliable, maintainable, and production-oriented mobile applications.
+I am a final-year student in the five-year Informatics Engineering programme at **Homs University**, specialising in Software Engineering and Information Systems (expected graduation: 2027).
 
-I enjoy working across the full development cycle — from UI implementation and API integration to testing, debugging, CI/CD, and technical documentation.
+My work combines application development with an interest in the foundations of reliable software: understanding system behaviour, investigating API contracts, designing maintainable architectures, and validating changes through automated testing.
 
-Currently strengthening my software engineering skills across mobile and backend development, with a particular focus on Flutter, Django, API reliability, and software quality.
+I have worked with Flutter/Dart and Python-based backend systems, contributed to an open-source railway application, and developed academic projects involving client–server applications and AI-supported services.
 
 ---
 
 ## Technical Focus
 
-**Mobile Development**
-- Flutter
-- Dart
-- Riverpod
-- GetX
-- GoRouter
+| Area | Technologies and practices |
+|---|---|
+| Mobile and application development | Flutter, Dart, GetX, Riverpod, GoRouter |
+| Backend and APIs | Python, Django, Django REST Framework, REST/JSON, PostgreSQL, JWT |
+| Software engineering | Client–server architecture, API integration, debugging, modular design |
+| Quality and delivery | Unit/widget testing, static analysis, GitHub Actions, CI |
+| Tools | Git, GitHub, Android Studio, VS Code, Figma, OpenStreetMap |
 
-**Backend & APIs**
-- Django
-- Django REST Framework
-- REST APIs
-- JWT Authentication
-- HTTP integrations
+## Selected Projects
 
-**Testing & Quality**
-- Flutter unit and widget testing
-- API testing
-- Static analysis
-- GitHub Actions
-- CI/CD
+### [Aidora — Humanitarian Aid Coordination Platform](https://github.com/YousefAbaas/Aidora)
 
-**Tools**
-- Git & GitHub
-- Android Studio
-- VS Code
-- Figma
-- OpenStreetMap
+A fourth-year academic project developed to support coordination between displaced communities, humanitarian organisations, and volunteers.
 
----
+- Developed a bilingual Arabic–English Flutter client integrated with a Django REST Framework backend.
+- Worked on role-based workflows for service discovery, assistance requests, profiles, and volunteer/organisation interactions.
+- Worked with JWT authentication, API integration, application state, and QR-based verification workflows.
+- Investigated client–server behaviour and authentication/session issues as part of the engineering work.
 
-## Featured Engineering Work
+**Stack:** Flutter, Dart, GetX, Django REST Framework, PostgreSQL, JWT.
 
-### Besser Bahn
+### [Besser Bahn — Open-Source Railway Application](https://github.com/YousefAbaas/Besser-Bahn)
 
-Open-source contribution to a Flutter railway application for Germany.
+An open-source Flutter application for railway journeys in Germany. My contributions have focused on improving reliability and maintainability in an existing codebase.
 
-My contributions focused on:
+- Contributed to journey-search state management, offline caching, and JSON serialization.
+- Investigated live Deutsche Bahn Vendo API responses to validate real response structures and edge cases.
+- Worked on Flutter upgrade/stabilisation, automated tests, static analysis, and GitHub Actions.
+- The repository documents a quality milestone with **857 automated tests passing** and clean Flutter analysis.
 
-- Migrating and stabilizing the application on **Flutter 3.44.3**
-- Improving **DB/Vendo API integration**, including journey and price parsing
-- Improving upstream HTTP error handling and route-calculation resilience
-- Adding automated **Flutter analysis and test execution with GitHub Actions**
-- Maintaining and extending automated tests across journey search, transfers, rerouting, station search, and ticket-related functionality
+**Stack:** Flutter, Dart, Riverpod, GoRouter, REST APIs, GitHub Actions.
 
-The repository includes automated CI validation and a documented engineering contribution history.
+### AI-Supported Home-Maintenance Services Platform
 
-**Repository:** https://github.com/YousefAbaas/Besser-Bahn
+A fifth-year graduation project currently in development at Homs University. The project explores a digital platform for coordinating home-maintenance services with AI-supported functionality.
 
 ---
 
-### Aidora
+## Academic Interests
 
-Humanitarian mobile platform designed to connect displaced people with local humanitarian organizations and services.
+- Software reliability, testing, and verification
+- Programming languages and formal models
+- Algorithms, data structures, and theoretical computer science
+- API contracts and dependable distributed applications
+- Applied artificial intelligence and trustworthy AI-enabled software
 
-Built as an end-to-end Flutter + Django system, with a production-deployed REST API and an installable Android release.
+## Education
 
-Key engineering areas include:
+**Homs University — Informatics Engineering**  
+Faculty of Informatics Engineering · Software Engineering and Information Systems  
+Five-year programme · 2022–2027 (expected)
 
-* Flutter mobile application with an Arabic-first user experience
-* Django REST Framework backend and PostgreSQL
-* JWT authentication and role-based authorization
-* Humanitarian service-request workflows across refugees, organizations, and volunteers
-* Maps and location-based services
-* Production deployment with HTTPS, PostgreSQL SSL/TLS, API throttling, and secure configuration
-* CI/CD, automated testing, and Sentry monitoring
-* Android release distributed through GitHub Releases
+## Languages
 
-[GitHub Repository](https://github.com/YousefAbaas/Aidora) · [Latest Release](https://github.com/YousefAbaas/Aidora/releases)
-
------
-
-## Engineering Approach
-
-I value:
-
-- Clean and maintainable code
-- Meaningful Git history
-- Automated testing
-- Reliable API integrations
-- Reproducible development environments
-- Clear documentation
-- Incremental and reviewable changes
-
-I prefer understanding an existing codebase before changing it, validating changes with tests and static analysis, and keeping commits focused and understandable.
-
----
-
-## Currently
-
-- Improving my Flutter and Dart expertise
-- Building production-oriented mobile applications
-- Expanding my backend and API engineering skills with Django
-- Learning more about software testing and CI/CD
-- Preparing for software engineering opportunities in Germany
-
----
+- Arabic — Native
+- English — B2 (self-assessed)
 
 ## Contact
 
-**GitHub:** https://github.com/YousefAbaas
-
-**LinkedIn:** https://www.linkedin.com/in/yousef-abbas-9716b9202/
+- **LinkedIn:** [Yousef Abbas](https://www.linkedin.com/in/yousef-abbas-9716b9202/)
+- **GitHub:** [@YousefAbaas](https://github.com/YousefAbaas)
 
 ---
 
-### Open to opportunities in Germany
-
-Interested in **Flutter / Mobile Development** and software engineering roles where I can contribute to a professional engineering team while continuing to grow.
+*This profile highlights selected academic and engineering work. For implementation details, tests, releases, and project documentation, please see the linked repositories.*
