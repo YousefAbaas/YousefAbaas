@@ -29,14 +29,16 @@ I am developing a profile that brings together two complementary directions:
 
 A fourth-year academic project developed to improve coordination between displaced communities, humanitarian organisations, and volunteers.
 
-My contribution covered a broad range of the project’s application-development work, spanning the Flutter client and its integration with the Django REST backend.
+I was responsible for the system's end-to-end technical design and implementation, including its overall architecture, application layers, database design, API design, backend services, and Flutter client.
 
-- Worked on a bilingual Arabic–English Flutter application and its user-facing workflows.
-- Contributed across application structure, state and service layers, API integration, and client–server behaviour.
-- Worked with JWT authentication, role-based workflows, profiles, assistance requests, and QR-based volunteer verification.
-- Engaged with backend integration and debugging across the mobile–API boundary.
+- Designed the system architecture and organised the application into maintainable client and backend components.
+- Designed the database structure and REST API contracts, and implemented backend functionality using Django REST Framework.
+- Developed the bilingual Arabic–English Flutter application, including its application structure, state management, and user-facing workflows.
+- Implemented and integrated JWT authentication and role-based workflows for profiles, assistance requests, and volunteer/organisation interactions.
+- Worked across the full client–server boundary, taking responsibility for integration, debugging, and the consistency of application behaviour.
+- Developed QR-based verification workflows as part of the platform's service coordination features.
 
-**Technologies:** Flutter, Dart, GetX, Django REST Framework, PostgreSQL, JWT.
+**Technologies:** Flutter, Dart, GetX, Python, Django REST Framework, PostgreSQL, REST APIs, JWT.
 
 ### [Besser Bahn — Open-Source Railway Application](https://github.com/YousefAbaas/Besser-Bahn)
 
