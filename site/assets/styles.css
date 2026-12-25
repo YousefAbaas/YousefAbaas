@@ -318,3 +318,8 @@ h2{font-size:clamp(35px,4.4vw,52px);line-height:1.14;letter-spacing:-.06em;margi
  .project-card:not(.project-featured) .project-gallery .shot-frame{height:130px}
  .project-featured .project-gallery .shot-frame{height:148px}
 }
+
+.community-mini{margin-top:18px;padding:13px 15px;border:1px solid var(--line);border-radius:5px;background:var(--panel-2);display:grid;gap:5px}
+.community-mini>span{font:8px var(--mono);letter-spacing:.1em;color:var(--accent)}
+.community-mini strong{font-size:10px}
+.community-mini p{margin:0;color:var(--muted);font-size:9px;line-height:1.75}
