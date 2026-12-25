@@ -29,7 +29,7 @@ My academic interests focus on **secure and dependable software systems**: softw
 |---|---|---|
 | **Aidora** · University project | Bilingual humanitarian platform; Flutter, Django REST, PostgreSQL, authentication and QR workflows | [Source ↗](https://github.com/YousefAbaas/Aidora) |
 | **YalaFix** · Graduation project | Home-maintenance platform; AI-assisted diagnosis and matching are in development | [Source ↗](https://github.com/YousefAbaas/YalaFix) |
-| **Besser-Bahn** · Open source | Flutter application engineering, API investigation, offline caching, automated tests and CI | [Source ↗](https://github.com/YousefAbaas/Besser-Bahn) |
+| **Besser-Bahn** · Open source | Flutter application engineering, live Deutsche Bahn API investigation, route-data validation and CI; [merged PR #1](https://github.com/YousefAbaas/Besser-Bahn/pull/1) · [merged PR #4](https://github.com/YousefAbaas/Besser-Bahn/pull/4) | [Source ↗](https://github.com/YousefAbaas/Besser-Bahn) |
 | **DNA Sequence Matching** · Coursework | Python, FASTA/FASTQ parsing, reverse complements and exact seed matching | [Source ↗](https://github.com/YousefAbaas/bioinformatics-sequence-matching) |
 
 ## Academic Snapshot
