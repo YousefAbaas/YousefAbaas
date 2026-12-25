@@ -298,3 +298,23 @@ h2{font-size:clamp(35px,4.4vw,52px);line-height:1.14;letter-spacing:-.06em;margi
   .project-gallery .shot-frame:nth-child(2):hover{transform:translateY(-13px)}
   .project-gallery .shot-frame:nth-child(3):hover{transform:translateY(8px)}
 }
+
+
+/* Final content layout refinements. */
+.project-card:not(.project-featured) .project-gallery .shot-frame{height:145px}
+.project-featured .project-gallery .shot-frame{height:240px}
+.research-item:last-child{grid-column:1 / -1;max-width:620px}
+.bioinformatics-note{display:grid;gap:6px;border-left:2px solid var(--accent-2);padding:4px 0 4px 12px;margin:17px 0 0}
+.bioinformatics-note strong{font:8px var(--mono);letter-spacing:.1em;color:var(--accent-2)}
+.bioinformatics-note span{font-size:9px;line-height:1.75;color:var(--muted)}
+.nav-links a[aria-current="location"]{color:var(--text)}
+.nav-links a[aria-current="location"]:after{content:"";display:block;width:16px;height:1px;background:var(--accent);margin-top:5px}
+@media(max-width:760px){
+ .project-card:not(.project-featured) .project-gallery .shot-frame{height:150px}
+ .project-featured .project-gallery .shot-frame{height:164px}
+ .research-item:last-child{max-width:none}
+}
+@media(max-width:420px){
+ .project-card:not(.project-featured) .project-gallery .shot-frame{height:130px}
+ .project-featured .project-gallery .shot-frame{height:148px}
+}
