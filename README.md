@@ -1,106 +1,62 @@
-# Yousef Abbas
-
 <p align="center">
-  <strong>Informatics Engineering Student · Software Engineering & Information Systems</strong><br>
-  <sub>Secure, reliable and intelligent software systems · Homs University · Expected completion: 2027</sub>
+  <a href="https://yousefabaas.github.io/YousefAbaas/">
+    <img src="site/assets/profile-banner.svg" alt="Yousef Abbas — Software Engineering and Intelligent Systems" width="100%">
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/yousef-abbas-9716b9202/">LinkedIn</a>
-  ·
-  <a href="https://github.com/YousefAbaas">GitHub</a>
+  <a href="https://yousefabaas.github.io/YousefAbaas/"><strong>PORTFOLIO ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/yousef-abbas-9716b9202/">LINKEDIN ↗</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:yousefabas821@gmail.com">EMAIL ↗</a>
 </p>
+
+<h3 align="center">Informatics Engineering · Software Engineering &amp; Information Systems</h3>
+<p align="center">Homs University · Final year · Expected completion 2027</p>
 
 ---
 
-## About
+## Profile
 
-I am a final-year Informatics Engineering student at **Homs University**, specialising in **Software Engineering and Information Systems**. I build and test applications across mobile and backend layers, with practical experience in Flutter, Dart, Python, Django REST Framework, API integration, authentication, and automated testing.
+I build and investigate software across mobile and backend layers, with practical experience in Flutter, Dart, Python, Django REST Framework, API integration, authentication, and automated testing.
 
-I am especially interested in the engineering principles behind dependable software: how systems are designed, how they behave under real-world conditions, and how their security, reliability, and usability can be evaluated and improved. My current work combines hands-on application development with a growing academic interest in software security, systematic testing, program analysis, and trustworthy AI-enabled applications.
+My academic interests focus on **secure and dependable software systems**: software quality and verification, program analysis, formal methods, and trustworthy AI-enabled applications. I am interested in connecting rigorous computer science foundations with the practical engineering of systems that people can rely on.
 
-## Areas of Interest
+## Selected Work
 
-- **Software engineering:** architecture, maintainability, requirements, and dependable application design.
-- **Software security and privacy:** authentication, session management, access control, and secure API-based systems.
-- **Software quality:** systematic testing, debugging, reliability, and program analysis.
-- **Trustworthy applied AI:** integrating intelligent functionality into practical applications with transparency and appropriate human oversight.
-- **Computer science foundations:** algorithms, formal models, and the mathematical foundations of computing.
+| Project | Focus | Repository |
+|---|---|---|
+| **YalaFix** · Graduation project | Home-maintenance platform; AI-assisted diagnosis and matching are in development | [Source ↗](https://github.com/YousefAbaas/YalaFix) |
+| **Aidora** · University project | Bilingual humanitarian platform; Flutter, Django REST, PostgreSQL, authentication and QR workflows | [Source ↗](https://github.com/YousefAbaas/Aidora) |
+| **Besser-Bahn** · Open source | Flutter application engineering, API investigation, offline caching, automated tests and CI | [Source ↗](https://github.com/YousefAbaas/Besser-Bahn) |
+| **DNA Sequence Matching** · Coursework | Python, FASTA/FASTQ parsing, reverse complements and exact seed matching | [Source ↗](https://github.com/YousefAbaas/bioinformatics-sequence-matching) |
 
-These are developing academic interests; my current practical experience is primarily in software engineering and application development.
+## Academic Snapshot
 
-## Selected Projects
+- **82.03/100** — current cumulative average for Years 1–4, as recorded in my university documentation.
+- **3rd among 230 students** — Year 3 academic ranking.
+- **91.17/100** — Year 3 average.
+- Five-year Informatics Engineering programme, specialising in Software Engineering and Information Systems.
 
-### [YalaFix — AI-Supported Home-Maintenance Platform](https://github.com/YousefAbaas/YalaFix)
-**Final-year graduation project · 2026–present · In progress**
+## Technical Toolkit
 
-A Flutter customer application for requesting and coordinating home-maintenance services, with Arabic and English layouts and authenticated account workflows.
+<p>
+  <img src="https://img.shields.io/badge/Python-172A3A?style=flat-square&logo=python&logoColor=9edbd0" alt="Python">
+  <img src="https://img.shields.io/badge/Dart-172A3A?style=flat-square&logo=dart&logoColor=9edbd0" alt="Dart">
+  <img src="https://img.shields.io/badge/Flutter-172A3A?style=flat-square&logo=flutter&logoColor=9edbd0" alt="Flutter">
+  <img src="https://img.shields.io/badge/Django-172A3A?style=flat-square&logo=django&logoColor=9edbd0" alt="Django">
+  <img src="https://img.shields.io/badge/PostgreSQL-172A3A?style=flat-square&logo=postgresql&logoColor=9edbd0" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/GitHub_Actions-172A3A?style=flat-square&logo=githubactions&logoColor=9edbd0" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Docker-172A3A?style=flat-square&logo=docker&logoColor=9edbd0" alt="Docker">
+</p>
 
-- Developing the mobile application and its core customer workflows.
-- Connecting authentication and account flows to a Django REST backend.
-- Exploring AI-assisted fault diagnosis and service matching; these components are still under development and are not presented as completed features.
+**Core areas:** Application architecture · REST APIs · Authentication & access control · Debugging · Automated testing · Static analysis · CI
 
-**Technologies:** Flutter, Dart, Python, Django REST Framework, REST APIs.
+---
 
-### [Aidora — Humanitarian Assistance Coordination Platform](https://github.com/YousefAbaas/Aidora)
-**University software engineering project · Project grade: 91/100**
-
-A bilingual Arabic–English platform designed to connect beneficiaries, humanitarian organisations, and volunteers through service discovery and assistance-request workflows.
-
-- Worked across the Flutter client and Django REST backend, including API integration and application workflows.
-- Worked with JWT authentication, session handling, role-aware access, and QR-based volunteer verification.
-- Investigated a refresh-token race condition under concurrent API requests and implemented proactive token refresh with request deduplication.
-
-**Technologies:** Flutter, Dart, GetX, Python, Django REST Framework, PostgreSQL, JWT.
-
-### [Besser-Bahn — Open-Source Railway Application](https://github.com/YousefAbaas/Besser-Bahn)
-**Open-source engineering contribution · 2026–present**
-
-Contributions to an established Flutter application, with a focus on reliability, API behaviour, and maintainability.
-
-- Worked on application migration and stabilisation, journey-search state, offline caching, and data parsing.
-- Investigated live Deutsche Bahn API responses and improved API handling and validation.
-- Contributed focused automated tests and GitHub Actions CI workflows.
-
-The repository documents a quality snapshot with **857 automated tests passing** and clean Flutter analysis; these are repository-level results.
-
-**Technologies:** Flutter, Dart, Riverpod, REST APIs, GitHub Actions.
-
-### [DNA Sequence Read Matching — Bioinformatics Practical](https://github.com/YousefAbaas/bioinformatics-sequence-matching)
-**Introductory computational project · Python**
-
-A small educational project applying programming and testing practices to a DNA sequence-matching exercise.
-
-- Parses FASTA and FASTQ records and generates DNA reverse complements.
-- Checks exact seed matches against a reference sequence.
-- Adds input validation, a command-line interface, automated tests, and continuous integration.
-
-This is an introductory practical, not a full read aligner or a production bioinformatics pipeline.
-
-**Technologies:** Python, command-line tools, unit testing, GitHub Actions.
-
-## Academic Preparation
-
-**Homs University — Faculty of Informatics Engineering**  
-Five-year Informatics Engineering programme · Software Engineering and Information Systems  
-2022–2027 · Final year · Degree expected in 2027
-
-- Ranked **3rd in the Year 3 cohort**.
-- Selected results: Information Theory (100/100), Operations Research II (100/100), Automata and Formal Languages (99/100), Numerical Analysis I (99/100), Operations Research I (98/100), and Compilers (94/100).
-- Relevant coursework: Algorithms and Data Structures, Discrete Mathematics, Probability and Statistics, Numerical Analysis, Operations Research, Information Theory, Automata and Formal Languages, Compilers, Artificial Intelligence, Databases, Operating Systems, Computer Networks, and Software Engineering.
-
-## Technical Skills
-
-| Area | Technologies and practices |
-|---|---|
-| Programming | Dart, Python; Java and C++ through academic coursework |
-| Mobile development | Flutter, GetX, Riverpod |
-| Backend and data | Django, Django REST Framework, PostgreSQL, REST/JSON APIs, JWT |
-| Software engineering | Client–server systems, API integration, authentication, debugging, application architecture |
-| Quality and delivery | Automated testing, API validation, static analysis, GitHub Actions, CI |
-| Tools | Git, GitHub, Docker, Android Studio, Visual Studio Code, Figma |
-
-## Contact
-
-- **LinkedIn:** [Yousef Abbas](https://www.linkedin.com/in/yousef-abbas-9716b9202/)
-- **GitHub:** [@YousefAbaas](https://github.com/YousefAbaas)
+<p align="center">
+  <strong><a href="https://yousefabaas.github.io/YousefAbaas/">Explore the interactive portfolio →</a></strong>
+  <br>
+  <sub>Project details · Academic direction · Professional experience · Contact</sub>
+</p>
