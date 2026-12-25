@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" role="img" aria-labelledby="title desc">
+<title id="title">Yousef Abbas — Software Engineering and Intelligent Systems</title>
+<desc id="desc">A dark, minimal portfolio banner with a connected systems motif and the title Yousef Abbas.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08111d"/><stop offset=".55" stop-color="#102236"/><stop offset="1" stop-color="#0b1824"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ee4d2"/><stop offset="1" stop-color="#9ab9ff"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#5aa9a1" stop-opacity=".22"/><stop offset="1" stop-color="#5aa9a1" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#9db5d2" stroke-opacity=".08" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="460" rx="22" fill="url(#bg)"/>
+<rect width="1600" height="460" rx="22" fill="url(#grid)"/>
+<ellipse cx="1280" cy="200" rx="420" ry="330" fill="url(#glow)"/>
+<g opacity=".7" stroke="#8ee4d2" stroke-width="1.4" fill="none">
+  <path d="M1070 90 1220 165 1370 90 1490 170 1370 270 1220 345 1070 270 1070 90Z" stroke-opacity=".32"/>
+  <path d="M1220 165 1370 270 1490 170M1220 165 1220 345M1070 90 1370 90" stroke-opacity=".18"/>
+  <path d="M1070 270 1220 165 1490 170" stroke-opacity=".25" stroke-dasharray="5 8"/>
+</g>
+<g fill="#8ee4d2">
+  <circle cx="1070" cy="90" r="5"/><circle cx="1220" cy="165" r="7"/><circle cx="1370" cy="90" r="5"/>
+  <circle cx="1490" cy="170" r="7"/><circle cx="1370" cy="270" r="5"/><circle cx="1220" cy="345" r="7"/><circle cx="1070" cy="270" r="5"/>
+</g>
+<g fill="#a9bdd3" opacity=".75" font-family="monospace" font-size="13" letter-spacing="3">
+  <text x="1070" y="55">DESIGN</text><text x="1200" y="395">IMPLEMENT</text><text x="1410" y="305">VERIFY</text>
+</g>
+<g transform="translate(112 104)">
+  <rect x="0" y="0" width="52" height="52" rx="12" fill="#8ee4d2"/>
+  <path d="M12 37 23 14h7l11 23h-8l-2-6H21l-2 6Zm12-12h7l-3.5-8Z" fill="#0b1b25"/>
+  <circle cx="43" cy="39" r="4" fill="#9ab9ff"/>
+</g>
+<text x="112" y="239" fill="#eef4fb" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="700" letter-spacing="-4">Yousef Abbas</text>
+<text x="116" y="292" fill="url(#accent)" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="600" letter-spacing="1">SOFTWARE ENGINEERING &amp; INTELLIGENT SYSTEMS</text>
+<text x="116" y="344" fill="#a1afc1" font-family="Arial,Helvetica,sans-serif" font-size="19">Informatics Engineering · Homs University · Expected completion 2027</text>
+<rect x="116" y="382" width="242" height="2" rx="1" fill="url(#accent)" opacity=".9"/>
+<text x="1450" y="420" text-anchor="end" fill="#71839a" font-family="monospace" font-size="11" letter-spacing="2">ENGINEERING / RESEARCH / PRACTICE</text>
+</svg>
