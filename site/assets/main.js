@@ -97,4 +97,34 @@
       card.addEventListener('blur', () => { card.style.transform = ''; }, true);
     });
   }
+  
+  // Keep the active section visible in the navigation for keyboard and screen-reader users.
+  if ('IntersectionObserver' in window && nav) {
+    const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    const sectionObserver = new IntersectionObserver(entries => {
+      const current = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!current) return;
+      navLinks.forEach(link => {
+        const active = link.getAttribute('href') === '#' + current.target.id;
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+
+  // If a repository screenshot is unavailable, preserve the project card layout gracefully.
+  document.querySelectorAll('.project-gallery .shot-frame img').forEach(image => {
+    image.addEventListener('error', () => {
+      const frame = image.closest('.shot-frame');
+      if (frame) frame.classList.add('image-missing');
+      image.remove();
+    }, { once: true });
+  });
+
 })();
