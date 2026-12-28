@@ -67,10 +67,10 @@ class PortfolioParser(HTMLParser):
             self.button, self.button_text = None, []
 
 def theme_tokens(css: str, selector: str) -> dict[str, str]:
-    match = re.search(re.escape(selector) + r"\\s*\\{([^}]*)\\}", css)
+    match = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", css)
     if not match:
         return {}
-    return dict(re.findall(r"--([a-z0-9-]+):\\s*(#[0-9a-fA-F]{6})", match.group(1)))
+    return dict(re.findall(r"--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})", match.group(1)))
 
 
 def contrast_ratio(foreground: str, background: str) -> float:
