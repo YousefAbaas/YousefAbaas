@@ -22,5 +22,4 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s research/software-reliability-lab/tests -v
       - name: Scan controlled fixtures
-        run: python research/software-reliability-lab/analyzer.py research/software-reliability-lab/fixtures --format json
-        continue-on-error: true
+        run: python research/software-reliability-lab/analyzer.py research/software-reliability-lab/fixtures --format json || test $? -eq 1
