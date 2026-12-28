@@ -47,7 +47,7 @@ The three Flask outputs are candidate syntax matches, not confirmed bugs or vuln
 - The fixture smoke test produced the four expected findings and zero analysis errors.
 - The 32-case benchmark was reproduced locally with the same dataset SHA-256 digest as the recorded CI run.
 - Pinned repository revisions, tool versions, scripts, and output manifests are documented.
-- [GitHub Actions run 61](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52374435101) completed successfully on 28 December 2026.
+- [Latest main-branch GitHub Actions run 77](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52407559863) completed successfully after the committee-facing portfolio update. The run compiled the scripts, passed the 11 unit tests, executed the fixtures and benchmarks, scanned the three pinned repositories, completed the bounded AST audit, and uploaded the result artifacts.
 
 ### 5. Skills demonstrated
 
