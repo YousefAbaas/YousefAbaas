@@ -103,7 +103,7 @@ def main():
 
         ruff_data = run_json([
             "ruff", "check", str(corpus), "--output-format", "json",
-            "--select", "B006,E722,S307,S602",
+            "--select", "B006,E722,S102,S307,S602",
         ])
         for finding in ruff_data:
             filename = Path(finding.get("filename", "")).name
