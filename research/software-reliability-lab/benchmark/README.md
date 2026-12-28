@@ -27,7 +27,7 @@ From the repository root:
     python -m pip install -r research/software-reliability-lab/benchmark/requirements.txt
     python research/software-reliability-lab/benchmark/run_benchmark.py
 
-The script writes results.json and RESULTS.md beside itself. GitHub Actions runs the same command and uploads both result files as a build artifact.
+The script writes results.json and RESULTS.md beside itself. GitHub Actions runs the same command and uploads both result files as a build artifact. The latest reproduced outputs and their run provenance are summarized in REPRODUCED_RESULTS.md.
 
 ## Metrics
 For each comparable tool/rule pair, the runner reports TP, FP, FN, TN, precision, recall, and F1. Each category has only four positive and four negative examples, so metrics are descriptive and highly sensitive to individual cases. No confidence interval or generalisation claim is made.
