@@ -54,9 +54,9 @@ CASES = [
 
 RUFF_RULES = {
     "SRL001": {"B006"}, "SRL002": {"E722"},
-    "SRL003": {"S307"}, "SRL004": {"S602"},
+    "SRL003": {"S102", "S307"}, "SRL004": {"S602"},
 }
-BANDIT_RULES = {"SRL003": {"B307"}, "SRL004": {"B602"}}
+BANDIT_RULES = {"SRL003": {"B102", "B307"}, "SRL004": {"B602"}}
 
 
 def run_json(command):
