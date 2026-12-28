@@ -259,9 +259,9 @@ def main():
     (HERE / "OPEN_SOURCE_SCAN.md").write_text("\n".join(lines), encoding="utf-8")
     sample_lines = [
         "# Deterministic sample of unflagged Python files", "",
-        "This manifest selects files with no findings from the custom analyser. It is a review queue for searching for missed in-scope patterns; it is not itself a set of confirmed true negatives. Reviewers must inspect the full file and record any missed instances.",
+        "This manifest selects parseable, non-empty files with no findings from the custom analyser. It is a review queue for searching for missed in-scope patterns; it is not itself a set of confirmed true negatives. Reviewers must inspect the full file and record any missed instances.",
         "",
-        "Selection is reproducible: SHA-256 of repository@commit:path is used to order eligible files, then the first 10 per repository are selected. Files with at least one custom finding are excluded from that repository's unflagged frame.",
+        "Selection is reproducible and stratified: SHA-256 of repository@commit:path orders eligible files, then up to five files under src/ and up to five files from tests/docs/examples are selected per repository. Files with at least one custom finding, parse errors, unreadable content, or empty content are excluded from that repository's unflagged frame.",
         "",
         "| Repository | Commit | Stratum | Eligible unflagged files | Sampled | File | Lines | Source SHA-256 |",
         "|---|---|---|---:|---:|---|---:|---|",
