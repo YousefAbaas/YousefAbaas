@@ -6,7 +6,6 @@ on:
       - "site/**"
       - ".github/workflows/portfolio-validation.yml"
   push:
-    branches: [main]
     paths:
       - "site/**"
       - ".github/workflows/portfolio-validation.yml"
