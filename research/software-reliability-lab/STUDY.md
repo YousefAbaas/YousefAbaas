@@ -53,7 +53,7 @@ Potential extensions include alias-aware name resolution, additional carefully t
 - Python documentation, compound statements: https://docs.python.org/3/reference/compound_stmts.html
 
 ## 9. Research integrity
-This is an independently developed educational prototype and study note. It does not claim novelty, peer review, or validation on production repositories. Implementation, tests, fixtures, and limitations are published together so reviewers can inspect the scope.
+This is a personal engineering prototype and study note. AI-assisted tools supported selected implementation and editorial tasks. It does not claim novelty, peer review, or validation on production repositories. The applicant has run and checked the documented local workflows and should be prepared to explain the implementation, tests, fixtures, and limitations.
 
 ## 10. Controlled benchmark and tool comparison
 
