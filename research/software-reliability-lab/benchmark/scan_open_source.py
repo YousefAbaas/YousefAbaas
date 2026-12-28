@@ -107,7 +107,7 @@ def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
             "stratum": stratum,
             "selection_key": key,
             "sha256": hashlib.sha256(raw).hexdigest(),
-            "line_count": source.count("\\n") + (1 if source and not source.endswith("\\n") else 0),
+            "line_count": source.count("\n") + (1 if source and not source.endswith("\n") else 0),
         })
     for values in strata.values():
         values.sort(key=lambda item: item["selection_key"])
