@@ -1,0 +1,31 @@
+name: Validate portfolio
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - ".github/workflows/portfolio-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/portfolio-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate portfolio structure and accessibility basics
+        run: python3 site/tests/validate_portfolio.py
+      - name: Check JavaScript syntax
+        run: node --check site/assets/main.js
