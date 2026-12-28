@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  test-and-benchmark:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +23,14 @@ jobs:
         run: python -m unittest discover -s research/software-reliability-lab/tests -v
       - name: Scan controlled fixtures
         run: python research/software-reliability-lab/analyzer.py research/software-reliability-lab/fixtures --format json || test $? -eq 1
+      - name: Install pinned comparison tools
+        run: python -m pip install -r research/software-reliability-lab/benchmark/requirements.txt
+      - name: Run labelled benchmark
+        run: python research/software-reliability-lab/benchmark/run_benchmark.py
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-reliability-lab-benchmark
+          path: |
+            research/software-reliability-lab/benchmark/results.json
+            research/software-reliability-lab/benchmark/RESULTS.md
