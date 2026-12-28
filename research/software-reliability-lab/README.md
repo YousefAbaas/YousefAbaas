@@ -31,7 +31,7 @@ Analyse another directory:
 Exit codes: 0 means no findings, 1 means findings were reported, and 2 means an input or analysis error occurred.
 
 ## Study design
-See STUDY.md for the research question, rule rationale, test strategy, empirical evaluation protocol, and validity threats.
+See STUDY.md for the research question, rule rationale, test strategy, empirical evaluation protocol, and validity threats. A labelled comparison benchmark against Ruff and Bandit is available in benchmark/; its protocol and reproducible commands are documented in benchmark/README.md.
 
 ## Limitations
 These are syntax-level heuristics, not proofs of defects or vulnerabilities. The prototype does not perform control-flow, data-flow, taint, type, or interprocedural analysis. Aliases and wrappers may be missed. A clean result does not mean code is secure.
