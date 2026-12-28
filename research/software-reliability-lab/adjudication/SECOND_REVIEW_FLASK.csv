@@ -1,0 +1,4 @@
+finding_id,repository,pinned_commit,file_path,line,rule_match_label,intended_behaviour,input_or_config_provenance,trust_boundary,concrete_defect_or_vulnerability,context_label,confidence,evidence_and_rationale,reviewer_id,review_date
+FLASK-001,pallets/flask,49943b5a94413a530761350f04e896f76e8d620e,src/flask/app.py,1662,,,,,,,,,,
+FLASK-002,pallets/flask,49943b5a94413a530761350f04e896f76e8d620e,src/flask/cli.py,1022,,,,,,,,,,
+FLASK-003,pallets/flask,49943b5a94413a530761350f04e896f76e8d620e,src/flask/config.py,209,,,,,,,,,,
