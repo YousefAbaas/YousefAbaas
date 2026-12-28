@@ -113,7 +113,7 @@ def main():
                     predictions["Ruff"][category].add(case_id)
 
         bandit_data = run_json([
-            "bandit", "-r", str(corpus), "-f", "json", "-q", "-t", "B307,B602",
+            "bandit", "-r", str(corpus), "-f", "json", "-q", "-t", "B102,B307,B602",
         ])
         for finding in bandit_data.get("results", []):
             filename = Path(finding.get("filename", "")).name
