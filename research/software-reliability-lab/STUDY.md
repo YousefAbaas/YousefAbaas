@@ -62,3 +62,9 @@ A reproducible, labelled micro-benchmark is provided in the benchmark directory.
 The benchmark deliberately marks Bandit comparisons as not comparable for mutable defaults and bare except handlers, rather than counting missing Bandit rule coverage as a miss. The case-list SHA-256 digest, tool versions, raw JSON metrics, and a Markdown table are written by the runner. GitHub Actions is configured to run the tests and benchmark and upload the generated result files.
 
 This is an empirical test on a controlled, hand-labelled micro-benchmark. It is not yet a real-repository evaluation. The sample is small, labels are author-defined, and results cannot be generalised to arbitrary codebases. The next research phase should select public repositories at immutable commit hashes, define inclusion criteria before scanning, independently adjudicate findings, and report project-level limitations and metrics. See benchmark/README.md for the full protocol.
+
+## 11. Exploratory real-repository scan
+
+To complement the controlled micro-benchmark, the benchmark directory also contains an exploratory scan of three public Python repositories at pinned commit hashes: psf/requests, pallets/flask, and pallets/click. The script checks out each immutable revision and records findings from the prototype, Ruff, and Bandit, along with tool versions, per-rule counts, sample findings, runtimes, and parser errors.
+
+This real-code scan is descriptive, not a labelled accuracy study. No findings have been independently adjudicated, so counts cannot be used to calculate precision or recall or to claim that one analyser is better. The pinned revisions and execution instructions are documented in benchmark/README.md. GitHub Actions is configured to run both the controlled labelled benchmark and this exploratory scan, then upload the outputs.
