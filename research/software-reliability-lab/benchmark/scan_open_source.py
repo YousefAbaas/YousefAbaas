@@ -6,6 +6,7 @@ been independently adjudicated against ground truth.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -68,6 +69,7 @@ def count_custom(root):
     counts = Counter(item.rule_id for item in findings)
     return {
         "total_findings": len(findings),
+        "finding_paths": sorted({item.path for item in findings}),
         "by_rule": {rule: counts.get(rule, 0) for rule in ("SRL001", "SRL002", "SRL003", "SRL004")},
         "analysis_errors": len(errors),
         "error_examples": errors[:10],
@@ -75,6 +77,39 @@ def count_custom(root):
             {"path": item.path, "line": item.line, "rule": item.rule_id, "message": item.message}
             for item in findings[:20]
         ],
+    }
+
+
+def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
+    """Select a reproducible hash-ordered sample from files with no custom findings."""
+    candidates = []
+    for path in sorted(root.rglob("*.py")):
+        if any(part in {".git", ".venv", "venv", "__pycache__", "node_modules"} for part in path.parts):
+            continue
+        relative = path.relative_to(root).as_posix()
+        if relative in finding_paths:
+            continue
+        try:
+            raw = path.read_bytes()
+            source = raw.decode("utf-8")
+        except (OSError, UnicodeError):
+            continue
+        key = hashlib.sha256(
+            f"{repository['name']}@{repository['commit']}:{relative}".encode("utf-8")
+        ).hexdigest()
+        candidates.append({
+            "path": relative,
+            "selection_key": key,
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "line_count": source.count("\\n") + (1 if source and not source.endswith("\\n") else 0),
+        })
+    candidates.sort(key=lambda item: item["selection_key"])
+    return {
+        "sampling_method": "deterministic SHA-256 ordering of repository@commit:path; first N eligible files",
+        "sample_size_requested": sample_size,
+        "eligible_unflagged_file_count": len(candidates),
+        "sampled_file_count": min(sample_size, len(candidates)),
+        "files": candidates[:sample_size],
     }
 
 
@@ -135,6 +170,7 @@ def main():
     report = {
         "scope": "exploratory scan of pinned public repositories; findings are not adjudicated ground truth",
         "repositories": [],
+        "unflagged_sample_size_per_repository": 10,
         "ruff_configuration": "isolated; repository-specific Ruff configuration is ignored for cross-project consistency",
         "tool_versions": {
             "ruff": subprocess.check_output(["ruff", "--version"], text=True).strip(),
@@ -152,6 +188,9 @@ def main():
             started = time.perf_counter()
             custom = count_custom(root)
             custom_seconds = time.perf_counter() - started
+            unflagged_sample = sample_unflagged_files(
+                root, repository, set(custom["finding_paths"]), sample_size=10
+            )
 
             started = time.perf_counter()
             ruff = count_ruff(root)
@@ -164,6 +203,7 @@ def main():
             report["repositories"].append({
                 **repository,
                 "checkout_seconds": round(checkout_seconds, 3),
+                "unflagged_file_sample": unflagged_sample,
                 "tools": {
                     "Software Reliability Lab": {**custom, "runtime_seconds": round(custom_seconds, 3)},
                     "Ruff": {**ruff, "runtime_seconds": round(ruff_seconds, 3)},
@@ -196,6 +236,33 @@ def main():
         "",
     ]
     (HERE / "OPEN_SOURCE_SCAN.md").write_text("\n".join(lines), encoding="utf-8")
+    sample_lines = [
+        "# Deterministic sample of unflagged Python files", "",
+        "This manifest selects files with no findings from the custom analyser. It is a review queue for searching for missed in-scope patterns; it is not itself a set of confirmed true negatives. Reviewers must inspect the full file and record any missed instances.",
+        "",
+        "Selection is reproducible: SHA-256 of repository@commit:path is used to order eligible files, then the first 10 per repository are selected. Files with at least one custom finding are excluded from that repository's unflagged frame.",
+        "",
+        "| Repository | Commit | Eligible unflagged files | Sampled | File | Lines | Source SHA-256 |",
+        "|---|---|---:|---:|---|---:|---|",
+    ]
+    for repo_data in report["repositories"]:
+        sample = repo_data["unflagged_file_sample"]
+        for item in sample["files"]:
+            sample_lines.append(
+                "| " + repo_data["name"] + " | " + repo_data["commit"][:10]
+                + " | " + str(sample["eligible_unflagged_file_count"])
+                + " | " + str(sample["sampled_file_count"])
+                + " | " + item["path"] + " | " + str(item["line_count"])
+                + " | " + item["sha256"] + " |"
+            )
+    (HERE / "UNFLAGGED_SAMPLE.json").write_text(
+        json.dumps(
+            {repo["name"]: repo["unflagged_file_sample"] for repo in report["repositories"]},
+            indent=2,
+        ) + "\\n",
+        encoding="utf-8",
+    )
+    (HERE / "UNFLAGGED_SAMPLE.md").write_text("\\n".join(sample_lines) + "\\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
 
