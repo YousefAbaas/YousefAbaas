@@ -14,7 +14,7 @@
 
 ## Part A — unflagged sample review
 
-Complete one row per file and rule. Use one of: `match_found`, `no_match_found`, `uncertain`, `not_assessable`.
+Complete one row per file and rule. In the CSV column `reviewer_label`, use exactly one of: `match_found`, `no_match_found`, `uncertain`, `not_assessable`. These are the agreement categories consumed by `calculate_agreement.py`. For this unflagged sample, `match_found` means a manually verified in-scope construct that the prototype did not report (a candidate false negative); `no_match_found` means no in-scope construct was found in the reviewed file for that rule. Do not write TP/TN into this column.
 
 | Repository | Pinned commit | File path | Source SHA-256 verified? | Rule | AST construct / line(s) | Alias or multiline form? | Prototype missed it? | Reviewer label | Evidence / rationale |
 |---|---|---|---|---|---|---|---|---|---|
@@ -53,4 +53,4 @@ Review each candidate without seeing the primary review labels. For each, answer
 
 ## Submission and analysis
 
-Return this completed form as a separate file. Do not edit the author's CSV. The coordinator will preserve both raw reviews, calculate pre-adjudication agreement, then create a separate adjudication record for disagreements.
+Return a completed copy of `SECOND_REVIEW_SAMPLE.csv` and `SECOND_REVIEW_FLASK.csv` as separate files, together with this declaration. Keep the original templates unchanged. In the sample CSV, preserve the supplied `unit_id` values and fill `reviewer_label` using the exact categories above; in the Flask CSV, fill `rule_match_label` with `TP`, `FP`, or `uncertain`. Include evidence and rationale for every non-empty decision. The coordinator will preserve both raw reviews, calculate pre-adjudication agreement, then create a separate adjudication record for disagreements. Do not send the completed forms to the primary reviewer before both independent reviews are locked.
