@@ -81,7 +81,7 @@ def count_custom(root):
 def count_ruff(root):
     data, exit_code = command_json([
         "ruff", "check", str(root), "--output-format", "json",
-        "--select", "B006,E722,S102,S307,S602",
+        "--select", "B006,E722,S102,S307,S602", "--isolated",
     ])
     counts = Counter()
     examples = []
@@ -135,6 +135,7 @@ def main():
     report = {
         "scope": "exploratory scan of pinned public repositories; findings are not adjudicated ground truth",
         "repositories": [],
+        "ruff_configuration": "isolated; repository-specific Ruff configuration is ignored for cross-project consistency",
         "tool_versions": {
             "ruff": subprocess.check_output(["ruff", "--version"], text=True).strip(),
             "bandit": subprocess.check_output(["bandit", "--version"], text=True).splitlines()[0],
