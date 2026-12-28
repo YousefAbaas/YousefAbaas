@@ -49,3 +49,15 @@ Use values such as `intentional`, `context-dependent`, `potentially hazardous`, 
 - Recall requires a defensible sample of unflagged code units and a search for missed in-scope instances.
 - The current file-level audit queue is exploratory and cannot yet support recall estimates. It excludes files that contain any custom finding and does not sample functions or rule-specific code regions.
 - Do not combine rule categories or unlike tool coverage into a single score without a justified method.
+
+## Alias and multiline handling for this review
+
+The operational definitions above determine the agreement labels. A construct is not an in-scope missed finding merely because a broader AST review can recognize it.
+
+- **Multiline syntax is in scope** when the AST still has the exact supported form in the table above. Line breaks, parentheses, keyword order, and formatting do not change the rule match.
+- **Aliases are exploratory only** when the current implementation explicitly excludes them. Examples include a variable alias used as an SRL001 default, `from builtins import eval as evaluate`, `builtins.exec`, an aliased `subprocess` module, or an imported subprocess function. Record such observations in the rationale/evidence fields, but do not label them `match_found` or `prototype_missed_it=yes` for the primary agreement calculation.
+- For SRL001, a default that is a `Name` referring to a mutable object is outside the current direct-literal/direct-constructor rule, even if the reviewer can trace the binding.
+- For SRL003, only a direct callee named `eval` or `exec` is in scope. Qualified or imported aliases are outside scope.
+- For SRL004, only a direct call through the name `subprocess` with literal `shell=True` is in scope. Module aliases and imported function aliases are outside scope.
+
+If a reviewer believes an excluded alias should become part of the rule, record it as a proposed future rule extension separately. Do not silently widen the current definitions during this review.

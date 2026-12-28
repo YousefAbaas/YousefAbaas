@@ -54,3 +54,13 @@ Review each candidate without seeing the primary review labels. For each, answer
 ## Submission and analysis
 
 Return a completed copy of `SECOND_REVIEW_SAMPLE.csv` and `SECOND_REVIEW_FLASK.csv` as separate files, together with this declaration. Keep the original templates unchanged. In the sample CSV, preserve the supplied `unit_id` values and fill `reviewer_label` using the exact categories above; in the Flask CSV, fill `rule_match_label` with `TP`, `FP`, or `uncertain`. Include evidence and rationale for every non-empty decision. The coordinator will preserve both raw reviews, calculate pre-adjudication agreement, then create a separate adjudication record for disagreements. Do not send the completed forms to the primary reviewer before both independent reviews are locked.
+
+## Important scope clarification: multiline syntax vs aliases
+
+The review checklist asks you to inspect aliases and multiline forms so that they are not overlooked. Apply this distinction when filling the CSV:
+
+- **Multiline forms remain in scope** if their parsed AST matches the exact operational rule in `REVIEWER_GUIDE.md`. A line break or parenthesized call does not make a direct supported call out of scope.
+- **Aliases excluded by the current rule definitions are exploratory observations, not missed findings.** For example: a mutable object referenced through a variable in a default, `from builtins import eval as evaluate`, `builtins.exec`, an aliased `subprocess` module, or an imported subprocess function. Record them in `evidence`/`rationale`, but do not mark `prototype_missed_it=yes` or `reviewer_label=match_found` solely for these excluded forms.
+- Do not change the operational definitions while reviewing. If you recommend supporting an alias in a future version, describe that separately as a proposed extension.
+
+The agreement calculation uses only the fixed operational scope. This keeps the independent review from changing the target after the prototype has been evaluated.
