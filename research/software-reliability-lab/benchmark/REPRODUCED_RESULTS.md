@@ -62,3 +62,8 @@ Each sample contains up to five files from `src/` and up to five from tests/docs
 ## Interpretation
 
 The study now has a reproducible controlled comparison, a pinned real-repository scan, and a traceable manual-review queue. It still does **not** have independently adjudicated real-repository ground truth. Real-world precision, recall, F1, false-positive rate, and claims of comparative superiority must remain unreported until independent review and a defensible rule-specific sampling design are completed.
+
+
+## Additional local reproduction record
+
+A Windows PowerShell rerun of the unit tests, fixture smoke test, controlled benchmark, pinned repository scan, and AST sample screen is documented separately. See [LOCAL_REPRODUCTION_2026-12-28.md](LOCAL_REPRODUCTION_2026-12-28.md) for environment details, local outputs, scope limitations, and the pending independent-review status.
