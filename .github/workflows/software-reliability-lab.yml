@@ -40,3 +40,5 @@ jobs:
             research/software-reliability-lab/benchmark/RESULTS.md
             research/software-reliability-lab/benchmark/OPEN_SOURCE_SCAN.json
             research/software-reliability-lab/benchmark/OPEN_SOURCE_SCAN.md
+            research/software-reliability-lab/benchmark/UNFLAGGED_SAMPLE.json
+            research/software-reliability-lab/benchmark/UNFLAGGED_SAMPLE.md
