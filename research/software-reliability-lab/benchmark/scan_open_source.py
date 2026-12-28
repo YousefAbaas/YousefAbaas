@@ -82,8 +82,8 @@ def count_custom(root):
 
 
 def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
-    """Select a reproducible hash-ordered sample from files with no custom findings."""
-    candidates = []
+    """Select a reproducible stratified sample from parseable files without custom findings."""
+    strata = {"production_source": [], "tests_docs_examples": []}
     for path in sorted(root.rglob("*.py")):
         if any(part in {".git", ".venv", "venv", "__pycache__", "node_modules"} for part in path.parts):
             continue
@@ -96,22 +96,41 @@ def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
             ast.parse(source, filename=relative)
         except (OSError, UnicodeError, SyntaxError):
             continue
+        if not source.strip():
+            continue
         key = hashlib.sha256(
             f"{repository['name']}@{repository['commit']}:{relative}".encode("utf-8")
         ).hexdigest()
-        candidates.append({
+        stratum = "production_source" if relative.startswith("src/") else "tests_docs_examples"
+        strata[stratum].append({
             "path": relative,
+            "stratum": stratum,
             "selection_key": key,
             "sha256": hashlib.sha256(raw).hexdigest(),
-            "line_count": source.count("\n") + (1 if source and not source.endswith("\n") else 0),
+            "line_count": source.count("\\n") + (1 if source and not source.endswith("\\n") else 0),
         })
-    candidates.sort(key=lambda item: item["selection_key"])
+    for values in strata.values():
+        values.sort(key=lambda item: item["selection_key"])
+    per_stratum = sample_size // 2
+    selected = strata["production_source"][:per_stratum] + strata["tests_docs_examples"][:per_stratum]
+    if len(selected) < sample_size:
+        remainder = (
+            strata["production_source"][per_stratum:]
+            + strata["tests_docs_examples"][per_stratum:]
+        )
+        remainder.sort(key=lambda item: item["selection_key"])
+        selected.extend(remainder[: sample_size - len(selected)])
+    selected.sort(key=lambda item: (item["stratum"], item["selection_key"]))
     return {
-        "sampling_method": "deterministic SHA-256 ordering of repository@commit:path; first N eligible files",
+        "sampling_method": "stratified deterministic SHA-256 ordering of repository@commit:path; up to half production src/ and half tests/docs/examples",
         "sample_size_requested": sample_size,
-        "eligible_unflagged_file_count": len(candidates),
-        "sampled_file_count": min(sample_size, len(candidates)),
-        "files": candidates[:sample_size],
+        "eligible_unflagged_file_count": sum(len(values) for values in strata.values()),
+        "eligible_by_stratum": {name: len(values) for name, values in strata.items()},
+        "sampled_file_count": len(selected),
+        "sampled_by_stratum": {
+            name: sum(item["stratum"] == name for item in selected) for name in strata
+        },
+        "files": selected,
     }
 
 
@@ -244,14 +263,15 @@ def main():
         "",
         "Selection is reproducible: SHA-256 of repository@commit:path is used to order eligible files, then the first 10 per repository are selected. Files with at least one custom finding are excluded from that repository's unflagged frame.",
         "",
-        "| Repository | Commit | Eligible unflagged files | Sampled | File | Lines | Source SHA-256 |",
-        "|---|---|---:|---:|---|---:|---|",
+        "| Repository | Commit | Stratum | Eligible unflagged files | Sampled | File | Lines | Source SHA-256 |",
+        "|---|---|---|---:|---:|---|---:|---|",
     ]
     for repo_data in report["repositories"]:
         sample = repo_data["unflagged_file_sample"]
         for item in sample["files"]:
             sample_lines.append(
                 "| " + repo_data["name"] + " | " + repo_data["commit"][:10]
+                + " | " + item["stratum"]
                 + " | " + str(sample["eligible_unflagged_file_count"])
                 + " | " + str(sample["sampled_file_count"])
                 + " | " + item["path"] + " | " + str(item["line_count"])
