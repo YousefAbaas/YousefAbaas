@@ -13,6 +13,8 @@ Reviewers must keep these questions separate:
 
 For example, executing a Python configuration file is a real `exec` call, but the existence of that call alone does not establish an exploitable vulnerability. Record the trust boundary and intended behaviour.
 
+Use `REVIEWER_GUIDE.md` for operational TP/FP/FN/TN definitions and rule-specific scope boundaries.
+
 ## Review protocol
 
 1. Use the exact repository commit, path, and line recorded in the CSV.
