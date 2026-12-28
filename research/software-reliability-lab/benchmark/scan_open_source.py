@@ -101,7 +101,7 @@ def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
             "path": relative,
             "selection_key": key,
             "sha256": hashlib.sha256(raw).hexdigest(),
-            "line_count": source.count("\\n") + (1 if source and not source.endswith("\\n") else 0),
+            "line_count": source.count("\n") + (1 if source and not source.endswith("\n") else 0),
         })
     candidates.sort(key=lambda item: item["selection_key"])
     return {
@@ -259,10 +259,10 @@ def main():
         json.dumps(
             {repo["name"]: repo["unflagged_file_sample"] for repo in report["repositories"]},
             indent=2,
-        ) + "\\n",
+        ) + "\n",
         encoding="utf-8",
     )
-    (HERE / "UNFLAGGED_SAMPLE.md").write_text("\\n".join(sample_lines) + "\\n", encoding="utf-8")
+    (HERE / "UNFLAGGED_SAMPLE.md").write_text("\n".join(sample_lines) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0
 
