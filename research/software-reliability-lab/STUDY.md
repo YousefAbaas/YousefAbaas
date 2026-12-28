@@ -54,3 +54,11 @@ Potential extensions include alias-aware name resolution, additional carefully t
 
 ## 9. Research integrity
 This is an independently developed educational prototype and study note. It does not claim novelty, peer review, or validation on production repositories. Implementation, tests, fixtures, and limitations are published together so reviewers can inspect the scope.
+
+## 10. Controlled benchmark and tool comparison
+
+A reproducible, labelled micro-benchmark is provided in the benchmark directory. It generates 32 isolated Python source cases: four positive and four negative controls for each of the four implemented rule categories. The runner compares the prototype with pinned versions of Ruff and Bandit, using explicit rule mappings and reporting TP, FP, FN, TN, precision, recall, and F1 where a direct comparison is available.
+
+The benchmark deliberately marks Bandit comparisons as not comparable for mutable defaults and bare except handlers, rather than counting missing Bandit rule coverage as a miss. The case-list SHA-256 digest, tool versions, raw JSON metrics, and a Markdown table are written by the runner. GitHub Actions is configured to run the tests and benchmark and upload the generated result files.
+
+This is an empirical test on a controlled, hand-labelled micro-benchmark. It is not yet a real-repository evaluation. The sample is small, labels are author-defined, and results cannot be generalised to arbitrary codebases. The next research phase should select public repositories at immutable commit hashes, define inclusion criteria before scanning, independently adjudicate findings, and report project-level limitations and metrics. See benchmark/README.md for the full protocol.
