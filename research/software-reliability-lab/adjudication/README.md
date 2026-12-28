@@ -15,6 +15,16 @@ For example, executing a Python configuration file is a real `exec` call, but th
 
 Use `REVIEWER_GUIDE.md` for operational TP/FP/FN/TN definitions and rule-specific scope boundaries.
 
+## Independent reviewer package
+
+- `INDEPENDENT_REVIEW_INVITATION.md` — scope, reviewer profile, independence requirements, and deliverables.
+- `SECOND_REVIEW_FORM.md` — blind-review instructions and declaration.
+- `SECOND_REVIEW_SAMPLE.csv` — 120 file-by-rule review units from the 30-file sample.
+- `SECOND_REVIEW_FLASK.csv` — three contextual candidates.
+- `calculate_agreement.py` — pre-adjudication raw agreement, Cohen's kappa, and confusion matrices.
+
+The CSV templates are blank by design. Do not populate them on behalf of an independent reviewer.
+
 ## Review protocol
 
 1. Use the exact repository commit, path, and line recorded in the CSV.
