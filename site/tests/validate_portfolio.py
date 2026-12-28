@@ -5,6 +5,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,6 +66,23 @@ class PortfolioParser(HTMLParser):
             self.button_count += 1
             self.button, self.button_text = None, []
 
+def theme_tokens(css: str, selector: str) -> dict[str, str]:
+    match = re.search(re.escape(selector) + r"\\s*\\{([^}]*)\\}", css)
+    if not match:
+        return {}
+    return dict(re.findall(r"--([a-z0-9-]+):\\s*(#[0-9a-fA-F]{6})", match.group(1)))
+
+
+def contrast_ratio(foreground: str, background: str) -> float:
+    def luminance(color: str) -> float:
+        channels = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+                  for value in channels]
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+    first, second = luminance(foreground), luminance(background)
+    return (max(first, second) + 0.05) / (min(first, second) + 0.05)
+
+
 def main():
     for path in (HTML_FILE, CSS_FILE, JS_FILE):
         if not path.is_file():
@@ -93,6 +111,26 @@ def main():
         p.errors.append("Expected header, navigation, and footer landmarks.")
     css = CSS_FILE.read_text(encoding="utf-8")
     if css.count("{") != css.count("}"): p.errors.append("CSS brace counts do not balance.")
+    themes = {
+        "dark": theme_tokens(css, ":root"),
+        "light": theme_tokens(css, ':root[data-theme="light"]'),
+    }
+    foregrounds = ("text", "muted", "soft", "accent", "accent-2")
+    backgrounds = ("bg", "panel", "panel-2")
+    for theme_name, tokens in themes.items():
+        required = set(foregrounds + backgrounds)
+        if not required.issubset(tokens):
+            p.errors.append(f"{theme_name.title()} theme is missing contrast tokens: " +
+                            ", ".join(sorted(required - set(tokens))))
+            continue
+        for foreground in foregrounds:
+            for background in backgrounds:
+                ratio = contrast_ratio(tokens[foreground], tokens[background])
+                if ratio < 4.5:
+                    p.errors.append(
+                        f"{theme_name.title()} theme contrast {foreground}/{background} "
+                        f"is {ratio:.2f}:1 (minimum 4.5:1)."
+                    )
     if p.errors:
         print("Portfolio validation failed:")
         for error in p.errors: print(" - " + error)
