@@ -56,6 +56,7 @@
     <a class="brand" href="#top" aria-label="Yousef Abbas home"><span class="brand-mark">YA<span>.</span></span><span class="brand-name">Yousef Abbas</span></a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
     <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+      <a href="#committee-snapshot">Committee snapshot</a>
       <a href="#work">Selected work</a>
       <a href="#research">Research</a>
       <a href="#about">About</a>
@@ -81,6 +82,7 @@
         <div class="hero-actions">
           <a class="button button-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
           <a class="button button-quiet" href="mailto:yousefabas821@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#committee-snapshot">One-minute profile <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-note"><span class="pulse-dot"></span><span>Final-year Informatics Engineering student</span><span class="note-divider"></span><span>Expected completion 2027</span></div>
       </div>
@@ -116,6 +118,47 @@
       <div class="metric"><strong>82.03<span class="metric-suffix">/100</span></strong><div><span>ACADEMIC AVERAGE</span><small>Years 1–4 · official record</small></div></div>
       <div class="metric"><strong>12<span class="metric-suffix"> mo</span></strong><div><span>SYSTEMS EXPERIENCE</span><small>Business systems administration</small></div></div>
       <div class="metric metric-year"><strong>2027</strong><div><span>EXPECTED COMPLETION</span><small>Five-year degree programme</small></div></div>
+    </section>
+
+    <section class="committee-snapshot page-shell" id="committee-snapshot" aria-labelledby="committee-snapshot-title">
+      <div class="committee-heading">
+        <div>
+          <div class="section-index">01 / ONE-MINUTE PROFILE</div>
+          <h2 id="committee-snapshot-title">Three things to know <span class="gradient-text">about my work.</span></h2>
+        </div>
+        <a class="committee-download" href="https://github.com/YousefAbaas/YousefAbaas/blob/main/research/software-reliability-lab/COMMITTEE_SNAPSHOT_RU.md" target="_blank" rel="noreferrer">Краткая справка для комиссии <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="committee-points">
+        <article class="committee-point">
+          <span class="committee-point-number">01 / ACADEMIC FOUNDATION</span>
+          <strong>82.03/100</strong>
+          <h3>Strong academic record</h3>
+          <p>Final-year Informatics Engineering student at Homs University. Ranked 3rd (tied) among 230 students in Year 3, with a 91.17/100 year average.</p>
+        </article>
+        <article class="committee-point">
+          <span class="committee-point-number">02 / RESEARCH-ORIENTED ENGINEERING</span>
+          <strong>4 rules · 3 repositories</strong>
+          <h3>Built, tested and documented</h3>
+          <p>Developed a Python AST static-analysis prototype, compared it with Ruff and Bandit, and recorded reproducible tests and exploratory repository scans.</p>
+        </article>
+        <article class="committee-point">
+          <span class="committee-point-number">03 / TECHNICAL DEFENCE</span>
+          <strong>Evidence + limitations</strong>
+          <h3>Ready to explain the method</h3>
+          <p>Can discuss the design choices, benchmark scope, candidate findings, threats to validity, and the independent review still needed.</p>
+        </article>
+      </div>
+      <div class="committee-evidence-line">
+        <span><b>11</b> unit tests passed</span>
+        <span><b>32</b> labelled synthetic cases</span>
+        <span><b>30</b> files in bounded AST screen</span>
+        <span class="committee-evidence-caveat">Synthetic scores are not real-world accuracy estimates; independent review is pending.</span>
+      </div>
+      <div class="committee-links">
+        <a href="https://github.com/YousefAbaas/YousefAbaas/blob/main/research/software-reliability-lab/COMMITTEE_SNAPSHOT.md" target="_blank" rel="noreferrer">English one-minute snapshot ↗</a>
+        <a href="https://github.com/YousefAbaas/YousefAbaas/blob/main/research/software-reliability-lab/COMMITTEE_BRIEF_RU.md" target="_blank" rel="noreferrer">Russian technical brief ↗</a>
+        <a href="https://github.com/YousefAbaas/YousefAbaas/blob/main/research/software-reliability-lab/DEFENCE_NOTES.md" target="_blank" rel="noreferrer">Presentation &amp; Q&amp;A ↗</a>
+      </div>
     </section>
 
     <section class="section page-shell" id="work">
@@ -210,6 +253,38 @@
           <div><div class="section-index">03 / ACADEMIC DIRECTION</div><h2>Questions beyond<br>the <span class="gradient-text">implementation.</span></h2></div>
           <p class="section-intro">I am developing a research direction around the systems we build, the risks they carry, and the methods we can use to make them more dependable.</p>
         </div>
+        <article class="research-showcase" aria-labelledby="srl-showcase-title">
+          <div class="research-showcase-visual">
+            <div class="rs-visual-kicker"><span></span> PYTHON STATIC ANALYSIS / AST PIPELINE</div>
+            <div class="rs-pipeline" aria-label="Source code is parsed into an abstract syntax tree, checked by four rules, and reported for human review">
+              <div class="rs-step"><b>01</b><strong>Source</strong><small>Python files</small></div>
+              <div class="rs-step"><b>02</b><strong>AST parse</strong><small>Syntax tree</small></div>
+              <div class="rs-step"><b>03</b><strong>4 rules</strong><small>SRL001–004</small></div>
+              <div class="rs-step"><b>04</b><strong>Findings</strong><small>Human review</small></div>
+            </div>
+            <div class="rs-rule-list">
+              <span>Mutable defaults</span><span>Bare except</span><span>eval / exec</span><span>shell=True</span>
+            </div>
+            <div class="rs-visual-caption">EXPLAINABLE RULES · NO EXECUTION OF INSPECTED FILES</div>
+          </div>
+          <div class="research-showcase-content">
+            <div class="rs-label">FEATURED ENGINEERING STUDY <span>PYTHON · AST · CI</span></div>
+            <h3 id="srl-showcase-title">Software Reliability Lab</h3>
+            <p>A focused static-analysis prototype that turns four software-quality patterns into explainable Python AST checks. The study compares its behaviour with Ruff and Bandit, scans pinned public repositories, and records reproducible test runs.</p>
+            <div class="rs-evidence-grid" aria-label="Recorded evaluation evidence">
+              <div><strong>11</strong><span>UNIT TESTS PASSED</span></div>
+              <div><strong>32</strong><span>CONTROLLED CASES</span></div>
+              <div><strong>03</strong><span>PINNED REPOSITORIES</span></div>
+              <div><strong>30</strong><span>AST-SCREENED FILES</span></div>
+            </div>
+            <p class="rs-caveat">Evidence is deliberately scoped: synthetic benchmark scores are not real-world accuracy estimates; repository counts are descriptive; independent review is pending.</p>
+            <div class="rs-links">
+              <a href="https://github.com/YousefAbaas/YousefAbaas/blob/main/research/software-reliability-lab/COMMITTEE_BRIEF.md" target="_blank" rel="noreferrer">Committee brief <span>↗</span></a>
+              <a href="https://github.com/YousefAbaas/YousefAbaas/blob/main/research/software-reliability-lab/COMMITTEE_BRIEF_RU.md" target="_blank" rel="noreferrer">Russian brief <span>↗</span></a>
+              <a href="https://github.com/YousefAbaas/YousefAbaas/tree/main/research/software-reliability-lab" target="_blank" rel="noreferrer">Source &amp; study <span>↗</span></a>
+            </div>
+          </div>
+        </article>
         <div class="research-grid">
           <article class="research-item"><div class="research-icon">01</div><div><h3>Software assurance</h3><p>Software testing, reliability, debugging, verification, and methods for evaluating complex application behaviour.</p><span>TESTING · VERIFICATION · RELIABILITY</span></div></article>
           <article class="research-item"><div class="research-icon">02</div><div><h3>Security &amp; program analysis</h3><p>Secure software, API and session security, static and dynamic analysis, and the foundations of trustworthy systems.</p><span>SECURITY · PROGRAM ANALYSIS</span></div></article>
@@ -238,7 +313,7 @@
           <p>Five-year Informatics Engineering programme, specialising in Software Engineering and Information Systems. Final-year student; degree expected in 2027.</p>
           <div class="academic-highlight"><strong>91.17<span>/100</span></strong><div><b>Year 3 academic average</b><small>Ranked 3rd among 230 students</small></div></div>
           <div class="course-list"><span>SELECTED COURSE RESULTS</span><div><b>100</b> Information Theory</div><div><b>100</b> Operations Research II</div><div><b>99</b> Automata &amp; Formal Languages</div><div><b>99</b> Numerical Analysis I</div><div><b>98</b> Operations Research I</div></div>
-          <div class="bioinformatics-note"><strong>BIOINFORMATICS PRACTICAL COURSEWORK</strong><span>Sequence indexing with k-mers, ordered lists, hash tables and suffix arrays; sequence alignment, dynamic programming, pattern matching, genome assembly, BLAST and protein sequence analysis.</span></div>
+          <div class="bioinformatics-note"><strong>COMPUTATIONAL BIOLOGY COURSEWORK</strong><span>Python-based sequence handling: FASTA/FASTQ parsing, reverse-complement generation and exact seed matching. See the documented coursework repository; this is an introductory exact-matching exercise, not a full read aligner.</span></div>
           <div class="education-footnote">The five-year programme was taught and examined in English, as confirmed by an official university certificate.</div>
         </article>
         <article class="about-panel experience-panel">

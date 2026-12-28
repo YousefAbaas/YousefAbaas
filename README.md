@@ -17,6 +17,20 @@
 
 ---
 
+## One-minute committee snapshot
+
+**Academic foundation:** Final-year Informatics Engineering student at Homs University; current cumulative average **82.03/100** across Years 1–4. Ranked **3rd (tied) among 230 students** in Year 3, with a **91.17/100** Year 3 average.
+
+**Research-oriented engineering:** Built Software Reliability Lab, a Python AST static-analysis prototype with four explainable rules. Recorded evidence includes 11 passing unit tests, a 32-case labelled synthetic benchmark, exploratory scans of three pinned public repositories, and a bounded AST screen of 30 unflagged files.
+
+**Technical explanation and integrity:** Prepared to explain the design, benchmark scope, comparison with Ruff and Bandit, candidate findings, and limitations. Synthetic benchmark scores are not real-world accuracy estimates; independent second-review remains pending.
+
+- [Russian one-minute committee snapshot](research/software-reliability-lab/COMMITTEE_SNAPSHOT_RU.md)
+- [English one-minute committee snapshot](research/software-reliability-lab/COMMITTEE_SNAPSHOT.md)
+- [Technical brief and presentation notes](research/software-reliability-lab/COMMITTEE_BRIEF.md) · [Q&A](research/software-reliability-lab/DEFENCE_NOTES.md)
+
+---
+ 
 ## Profile
 
 I build and investigate software across mobile and backend layers, with practical experience in Flutter, Dart, Python, Django REST Framework, API integration, authentication, and automated testing.
