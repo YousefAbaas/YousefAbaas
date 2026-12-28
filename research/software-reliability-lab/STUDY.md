@@ -32,7 +32,7 @@ Before making claims about detection quality, a future evaluation should:
 6. Record repository count, file count, lines of code, runtime environment, tool version, and exclusions.
 7. Publish the corpus manifest and scripts needed to reproduce measurements, subject to licence constraints.
 
-No precision, recall, F1, runtime benchmark, or real-repository detection result is claimed in this version. Such values must come from an executed and documented evaluation, not from synthetic fixtures.
+The controlled benchmark reports precision, recall, and F1 only for its 32 hand-authored cases. These are implementation-check metrics, not estimates of performance on real projects. The exploratory real-repository scan reports descriptive findings only; it does not yet provide adjudicated real-world precision or recall.
 
 ## 6. Threats to validity and limitations
 - **Construct validity:** a syntax pattern is only a proxy for a defect. eval() may be used with trusted fixed input; unsafe dynamic execution may also occur through aliases this prototype misses.
@@ -57,7 +57,7 @@ This is an independently developed educational prototype and study note. It does
 
 ## 10. Controlled benchmark and tool comparison
 
-A reproducible, labelled micro-benchmark is provided in the benchmark directory. It generates 32 isolated Python source cases: four positive and four negative controls for each of the four implemented rule categories. The runner compares the prototype with pinned versions of Ruff and Bandit, using explicit rule mappings and reporting TP, FP, FN, TN, precision, recall, and F1 where a direct comparison is available.
+A reproducible, labelled micro-benchmark is provided in the benchmark directory. It generates 32 isolated Python source cases: four positive and four negative controls for each of the four implemented rule categories. The runner compares the prototype with pinned versions of Ruff and Bandit, using explicit rule mappings and reporting TP, FP, FN, TN, precision, recall, and F1 where a direct comparison is available. The Ruff mapping includes both S102 (exec) and S307 (eval) for SRL003; both must be enabled for a fair comparison.
 
 The benchmark deliberately marks Bandit comparisons as not comparable for mutable defaults and bare except handlers, rather than counting missing Bandit rule coverage as a miss. The case-list SHA-256 digest, tool versions, raw JSON metrics, and a Markdown table are written by the runner. GitHub Actions is configured to run the tests and benchmark and upload the generated result files.
 
