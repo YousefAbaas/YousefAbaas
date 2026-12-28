@@ -34,3 +34,19 @@ For each comparable tool/rule pair, the runner reports TP, FP, FN, TN, precision
 
 ## Validity and next study
 Labels are hand-authored expected outcomes, not independent expert adjudications. Cases are small and synthetic, so they do not capture aliases, context, interprocedural flows, framework behaviour, or project-level configuration. A stronger follow-up should sample real repositories at pinned commit hashes, pre-register inclusion criteria, and have reviewers independently adjudicate findings before calculating project-corpus metrics.
+
+## Exploratory scan of real repositories
+
+The companion script scan_open_source.py checks out three public Python projects at immutable commits and scans them with the prototype, Ruff, and Bandit:
+
+- psf/requests at 0829e2000fcdc6d2a9874b0d6810d597ae8aeae0 (Apache-2.0).
+- pallets/flask at 49943b5a94413a530761350f04e896f76e8d620e (BSD-3-Clause).
+- pallets/click at fb0a8e1a6283e5267478120a6cc0a01909fff3b0 (BSD-3-Clause).
+
+Run it after installing the pinned requirements:
+
+    python research/software-reliability-lab/benchmark/scan_open_source.py
+
+It writes OPEN_SOURCE_SCAN.json and OPEN_SOURCE_SCAN.md. The report includes exact commits, tool versions, per-rule finding counts, a small sample of findings, scan runtimes, and custom-analyser parse errors. Bandit categories without corresponding rules are marked N/A.
+
+This scan is exploratory: no finding has yet been independently adjudicated as a true or false positive. Counts and runtimes are descriptive only; they do not establish precision, recall, superiority, or defect prevalence. GitHub Actions runs this scan and uploads its outputs with the controlled benchmark artifacts.
