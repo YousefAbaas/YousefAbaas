@@ -3,7 +3,7 @@
 ## Run provenance
 
 - GitHub Actions workflow: [run 42](https://github.com/YousefAbaas/YousefAbaas/actions/runs/52362935598)
-- Run ID: `52362655016`
+- Run ID: `52362935598`
 - Scanned source commit: `889408a8feada3e0ef4aa59d1e256af175447783`
 - Artifact ID: `18077688006`
 - Artifact SHA-256: `2dd4634f786f4f8acd03eecd07d4f0e474901fbdcb58dd90b0a6923793de8670`
@@ -25,7 +25,7 @@
 | Bandit | SRL003 | 4 | 0 | 0 | 4 | 1.000 | 1.000 | 1.000 |
 | Bandit | SRL004 | 4 | 0 | 0 | 4 | 1.000 | 1.000 | 1.000 |
 
-Bandit is not comparable for SRL001 and SRL002 because the benchmark does not include directly corresponding Bandit checks. The benchmark command now enables Ruff S102 (exec) as well as S307 (eval). An earlier run omitted S102 and produced an artificially lower SRL003 recall for Ruff; run 35 is the corrected run.
+Bandit is not comparable for SRL001 and SRL002 because the benchmark does not include directly corresponding Bandit checks. The benchmark command now enables Ruff S102 (exec) as well as S307 (eval). An earlier run omitted S102 and produced an artificially lower SRL003 recall for Ruff; run 42 is the corrected run.
 
 These perfect scores apply only to eight hand-authored examples per rule (four positive and four negative). They are not estimates of accuracy on arbitrary codebases and are not evidence of superiority.
 
