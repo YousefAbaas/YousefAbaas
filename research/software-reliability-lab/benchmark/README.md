@@ -52,3 +52,8 @@ Run it after installing the pinned requirements:
 It writes OPEN_SOURCE_SCAN.json and OPEN_SOURCE_SCAN.md. The report includes exact commits, tool versions, per-rule finding counts, a small sample of findings, scan runtimes, and custom-analyser parse errors. Bandit categories without corresponding rules are marked N/A.
 
 This scan is exploratory: no finding has yet been independently adjudicated as a true or false positive. Counts and runtimes are descriptive only; they do not establish precision, recall, superiority, or defect prevalence. GitHub Actions runs this scan and uploads its outputs with the controlled benchmark artifacts.
+
+
+## Reproducible sample of unflagged files
+
+The real-repository scanner also creates `UNFLAGGED_SAMPLE.json` and `UNFLAGGED_SAMPLE.md`. For each repository, it excludes files that produced at least one finding from the custom analyser, then deterministically orders the remaining Python files by SHA-256 of `repository@commit:path` and selects the first 10. The manifest records the eligible population size, selected paths, line counts, and source-file SHA-256 digests. This gives reviewers a reproducible queue for searching for missed in-scope patterns. A sampled file is not automatically a true negative: it must be inspected and any missed target instances recorded. Do not estimate recall until the sample has been reviewed and the sampling frame and review outcomes are documented.
