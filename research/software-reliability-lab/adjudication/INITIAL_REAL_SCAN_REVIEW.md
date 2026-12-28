@@ -54,7 +54,7 @@ The controlled benchmark artifact reports SRL001 and SRL002 for Ruff as 1.000 pr
 
 ## Corrected reproducible rerun
 
-The current scanner was rerun with Ruff `--isolated` and the corrected controlled-benchmark rule selection in GitHub Actions run 35 (ID `52362655016`). Artifact ID: `18078122855`; artifact SHA-256: `5ea7b3e88b9d9ef6203eadd47054ef55e5c690b15938e2b1edf327b20573914d`.
+The current scanner was rerun with Ruff `--isolated` and the corrected controlled-benchmark rule selection in GitHub Actions run 42 (ID `52362935598`). Artifact ID: `18077688006`; artifact SHA-256: `2dd4634f786f4f8acd03eecd07d4f0e474901fbdcb58dd90b0a6923793de8670`.
 
 The corrected controlled benchmark now reports 1.000 precision, recall, and F1 for the prototype and Ruff on all four synthetic rule categories; Bandit reports the same for SRL003 and SRL004 and remains N/A for SRL001/SRL002. The real-repository scan retained the same finding counts under isolated Ruff configuration: Requests 0, Flask prototype 3 / Ruff 2 / Bandit 2, Click 0. See `../benchmark/REPRODUCED_RESULTS.md` for the full table and limitations.
 
