@@ -50,3 +50,12 @@ Ruff and Bandit also reported both SRL003 locations in this run. They did not re
 ## Correction note
 
 The controlled benchmark artifact reports SRL001 and SRL002 for Ruff as 1.000 precision/recall/F1, SRL003 as precision 1.000, recall 0.500, F1 0.667, and SRL004 as 1.000 across all three metrics. Bandit is not comparable for SRL001 and SRL002 and scores 1.000 on the included SRL003 and SRL004 cases. The SRL003 Ruff result was caused by the benchmark command not enabling Ruff's S102 (`exec`) rule even though the mapping listed it. The benchmark command has now been corrected to enable S102; regenerate the artifact before reporting updated controlled metrics.
+
+
+## Corrected reproducible rerun
+
+The current scanner was rerun with Ruff `--isolated` and the corrected controlled-benchmark rule selection in GitHub Actions run 35 (ID `52362655016`). Artifact ID: `18078122855`; artifact SHA-256: `5ea7b3e88b9d9ef6203eadd47054ef55e5c690b15938e2b1edf327b20573914d`.
+
+The corrected controlled benchmark now reports 1.000 precision, recall, and F1 for the prototype and Ruff on all four synthetic rule categories; Bandit reports the same for SRL003 and SRL004 and remains N/A for SRL001/SRL002. The real-repository scan retained the same finding counts under isolated Ruff configuration: Requests 0, Flask prototype 3 / Ruff 2 / Bandit 2, Click 0. See `../benchmark/REPRODUCED_RESULTS.md` for the full table and limitations.
+
+The run also generated a stratified audit queue of 30 unflagged files (10 per repository, up to five production-source files and five tests/docs/examples files). A first-pass literal screen found no obvious direct textual matches in those files. This is not an independent AST/context review and no true-negative labels or real-world recall estimate have been assigned. See `UNFLAGGED_SAMPLE_SCREENING.md`.
