@@ -126,7 +126,7 @@ def count_bandit(root):
     return {
         "exit_code": exit_code,
         "total_mapped_findings": sum(counts.values()),
-        "by_rule": {rule: counts.get(rule, 0) for rule in ("SRL001", "SRL002", "SRL003", "SRL004")},
+        "by_rule": {rule: (counts.get(rule, 0) if rule in BANDIT_MAP.values() else None) for rule in ("SRL001", "SRL002", "SRL003", "SRL004")},
         "examples": examples,
     }
 
@@ -183,10 +183,10 @@ def main():
             counts = data.get("by_rule", {})
             lines.append(
                 "| " + repo_data["name"] + " | " + repo_data["commit"][:10] + " | " + tool
-                + " | " + str(counts.get("SRL001", 0))
-                + " | " + str(counts.get("SRL002", 0))
-                + " | " + str(counts.get("SRL003", 0))
-                + " | " + str(counts.get("SRL004", 0))
+                + " | " + ("N/A" if counts.get("SRL001") is None else str(counts.get("SRL001")))
+                + " | " + ("N/A" if counts.get("SRL002") is None else str(counts.get("SRL002")))
+                + " | " + ("N/A" if counts.get("SRL003") is None else str(counts.get("SRL003")))
+                + " | " + ("N/A" if counts.get("SRL004") is None else str(counts.get("SRL004")))
                 + " | " + str(data["runtime_seconds"]) + " |"
             )
     lines += [
