@@ -43,6 +43,8 @@ The companion script scan_open_source.py checks out three public Python projects
 - pallets/flask at 49943b5a94413a530761350f04e896f76e8d620e (BSD-3-Clause).
 - pallets/click at fb0a8e1a6283e5267478120a6cc0a01909fff3b0 (BSD-3-Clause).
 
+Ruff is invoked with an explicit rule selection and `--isolated`, so repository-specific Ruff configuration does not silently change the comparison between projects. This makes the scan more consistent, although the rule mappings remain approximate and tool semantics are not identical.
+
 Run it after installing the pinned requirements:
 
     python research/software-reliability-lab/benchmark/scan_open_source.py
