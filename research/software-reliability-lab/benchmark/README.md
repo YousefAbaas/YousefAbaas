@@ -17,7 +17,7 @@ Each case contains one target pattern or negative control. Labels and source sni
 ## Compared tools and rule mapping
 - Software Reliability Lab: SRL001-SRL004.
 - Ruff 0.17.8: B006, E722, S307, S602 respectively.
-- Bandit 1.9.4: B307 and B602 for dynamic execution and shell-enabled subprocess. Bandit is marked not comparable for the other categories rather than treating missing rule coverage as a false negative.
+- Bandit 1.9.4: B102 (exec), B307 (eval), and B602 (shell-enabled subprocess). Bandit is marked not comparable for the other categories rather than treating missing rule coverage as a false negative.
 
 These mappings are benchmark-specific; they do not imply identical tool scope or semantics.
 
