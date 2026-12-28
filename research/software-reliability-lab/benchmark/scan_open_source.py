@@ -6,6 +6,7 @@ been independently adjudicated against ground truth.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import subprocess
@@ -92,7 +93,8 @@ def sample_unflagged_files(root, repository, finding_paths, sample_size=10):
         try:
             raw = path.read_bytes()
             source = raw.decode("utf-8")
-        except (OSError, UnicodeError):
+            ast.parse(source, filename=relative)
+        except (OSError, UnicodeError, SyntaxError):
             continue
         key = hashlib.sha256(
             f"{repository['name']}@{repository['commit']}:{relative}".encode("utf-8")
