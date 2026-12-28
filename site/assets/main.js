@@ -18,8 +18,10 @@
       root.dataset.theme = next;
       try { localStorage.setItem('ya-theme', next); } catch (error) {}
       themeButton.setAttribute('aria-label', next === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      themeButton.setAttribute('aria-pressed', String(next === 'light'));
     });
     themeButton.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    themeButton.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
   }
 
   if (menuButton && nav) {
@@ -38,6 +40,7 @@
       if (event.key === 'Escape' && nav.classList.contains('is-open')) {
         nav.classList.remove('is-open');
         menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
         menuButton.focus();
       }
     });
