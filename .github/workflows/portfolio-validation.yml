@@ -1,0 +1,60 @@
+name: Validate portfolio
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - ".github/workflows/portfolio-validation.yml"
+  push:
+    paths:
+      - "site/**"
+      - ".github/workflows/portfolio-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate portfolio structure and accessibility basics
+        run: python3 site/tests/validate_portfolio.py
+      - name: Check JavaScript syntax
+        run: node --check site/assets/main.js
+      - name: Install browser test dependency
+        run: npm install --prefix /tmp/portfolio-browser playwright@1.55.0
+      - name: Install Chromium
+        run: /tmp/portfolio-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start local portfolio server
+        run: |
+          python3 -m http.server 4173 --directory site > /tmp/portfolio-server.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/portfolio-server.log
+          exit 1
+      - name: Run desktop and mobile browser smoke tests
+        env:
+          NODE_PATH: /tmp/portfolio-browser/node_modules
+          ARTIFACT_DIR: /tmp/portfolio-artifacts
+        run: node site/tests/browser_smoke.cjs
+      - name: Upload rendered desktop and mobile previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-previews
+          path: /tmp/portfolio-artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
