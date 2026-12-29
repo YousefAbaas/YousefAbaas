@@ -1,6 +1,7 @@
 (() => {
   const root = document.documentElement;
   const themeButton = document.getElementById('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const menuButton = document.getElementById('menu-toggle');
   const nav = document.getElementById('primary-nav');
   const progress = document.getElementById('scroll-progress');
@@ -12,10 +13,16 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
+  const syncThemeMeta = () => {
+    if (themeMeta) themeMeta.setAttribute('content', root.dataset.theme === 'light' ? '#f5f7fa' : '#080d17');
+  };
+  syncThemeMeta();
+
   if (themeButton) {
     themeButton.addEventListener('click', () => {
       const next = root.dataset.theme === 'light' ? 'dark' : 'light';
       root.dataset.theme = next;
+      syncThemeMeta();
       try { localStorage.setItem('ya-theme', next); } catch (error) {}
       themeButton.setAttribute('aria-label', next === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
       themeButton.setAttribute('aria-pressed', String(next === 'light'));
