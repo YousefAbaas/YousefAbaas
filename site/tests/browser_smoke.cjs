@@ -8,6 +8,13 @@ const { chromium } = require('playwright');
 const BASE_URL = process.env.PORTFOLIO_URL || 'http://127.0.0.1:4173/';
 const ARTIFACT_DIR = process.env.ARTIFACT_DIR || '/tmp/portfolio-artifacts';
 
+async function prepareFullPageScreenshot(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll('.reveal').forEach(element => element.classList.add('is-visible'));
+  });
+  await page.waitForTimeout(450);
+}
+
 async function main() {
   fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -18,6 +25,7 @@ async function main() {
     await desktop.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
     await desktop.locator('h1').waitFor();
     assert.equal(await desktop.locator('h1').count(), 1, 'desktop view should have one primary heading');
+    await prepareFullPageScreenshot(desktop);
     await desktop.screenshot({ path: path.join(ARTIFACT_DIR, 'portfolio-desktop.png'), fullPage: true });
 
     const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -79,6 +87,7 @@ async function main() {
     await mobile.locator('.filter-button[data-filter="all"]').click();
     assert.equal(await mobile.locator('.project-card:not([hidden])').count(), totalCards);
 
+    await prepareFullPageScreenshot(mobile);
     await mobile.screenshot({ path: path.join(ARTIFACT_DIR, 'portfolio-mobile.png'), fullPage: true });
     assert.deepEqual(pageErrors, [], 'browser pages should not emit uncaught JavaScript errors');
     console.log(JSON.stringify({
