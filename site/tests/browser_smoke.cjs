@@ -73,8 +73,14 @@ async function main() {
     await theme.click();
     assert.equal(await theme.getAttribute('aria-pressed'), 'true');
     assert.equal(await mobile.locator('meta[name="theme-color"]').getAttribute('content'), '#f5f7fa');
-    await theme.click();
-    assert.equal(await theme.getAttribute('aria-pressed'), 'false');
+    await mobile.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await mobile.locator('#theme-toggle').getAttribute('aria-pressed'), 'true',
+      'light theme preference should persist after reload');
+    assert.equal(await mobile.locator('meta[name="theme-color"]').getAttribute('content'), '#f5f7fa');
+    await prepareFullPageScreenshot(mobile);
+    await mobile.screenshot({ path: path.join(ARTIFACT_DIR, 'portfolio-mobile-light.png'), fullPage: true });
+    await mobile.locator('#theme-toggle').click();
+    assert.equal(await mobile.locator('#theme-toggle').getAttribute('aria-pressed'), 'false');
     assert.equal(await mobile.locator('meta[name="theme-color"]').getAttribute('content'), '#080d17');
 
     const cards = mobile.locator('.project-card');
