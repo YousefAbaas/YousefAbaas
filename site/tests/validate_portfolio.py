@@ -48,7 +48,7 @@ class PortfolioParser(HTMLParser):
             self.button, self.button_text = d, []
             if not d.get("type"): self.errors.append("Button missing explicit type attribute.")
             if d.get("id") == "theme-toggle" and "aria-pressed" not in d:
-                self.errors.append("Theme toggle must expose its pressed state.");
+                self.errors.append("Theme toggle must expose its pressed state.")
         if tag == "h1": self.h1_count += 1
         if tag == "title": self.title_count += 1
         if tag == "meta" and d.get("name", "").lower() == "description":
