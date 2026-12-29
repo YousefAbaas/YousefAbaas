@@ -25,12 +25,29 @@ async function main() {
     await mobile.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
     await mobile.locator('h1').waitFor();
 
-    const dimensions = await mobile.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth,
-    }));
+    const dimensions = await mobile.evaluate(() => {
+      const viewport = document.documentElement.clientWidth;
+      const offenders = Array.from(document.querySelectorAll('body *'))
+        .map(element => {
+          const rect = element.getBoundingClientRect();
+          const style = getComputedStyle(element);
+          return {
+            tag: element.tagName.toLowerCase(),
+            id: element.id || '',
+            className: typeof element.className === 'string' ? element.className : '',
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            position: style.position,
+          };
+        })
+        .filter(item => item.right > viewport + 1 && item.width > 0 && item.position !== 'fixed')
+        .sort((a, b) => b.right - a.right)
+        .slice(0, 12);
+      return { viewport, document: document.documentElement.scrollWidth, offenders };
+    });
     assert.ok(dimensions.document <= dimensions.viewport + 1,
-      `mobile layout overflows horizontally: viewport=${dimensions.viewport}, document=${dimensions.document}`);
+      `mobile layout overflows horizontally: viewport=${dimensions.viewport}, document=${dimensions.document}; offenders=${JSON.stringify(dimensions.offenders)}`);
 
     const menu = mobile.locator('#menu-toggle');
     const nav = mobile.locator('#primary-nav');
