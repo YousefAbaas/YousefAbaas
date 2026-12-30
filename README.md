@@ -21,7 +21,7 @@
 
 **Academic foundation:** Final-year Informatics Engineering student at Homs University; current cumulative average **82.03/100** across Years 1–4. Ranked **3rd (tied) among 230 students** in Year 3, with a **91.17/100** Year 3 average.
 
-**Research-oriented engineering:** Built Software Reliability Lab, a Python AST static-analysis prototype with four explainable rules. Recorded evidence includes 11 passing unit tests, a 32-case labelled synthetic benchmark, exploratory scans of three pinned public repositories, and a bounded AST screen of 30 unflagged files.
+**Research-oriented engineering:** Built Software Reliability Lab, a Python AST static-analysis prototype with four explainable rules. The current verification suite contains 22 passing unit/CLI tests across Python 3.11–3.13; its reproducibility workflow runs a 32-case author-labelled synthetic benchmark, scans three pinned public repositories, screens 30 selected unflagged files, and uploads run-specific evidence.
 
 **Technical explanation and integrity:** Prepared to explain the design, benchmark scope, comparison with Ruff and Bandit, candidate findings, and limitations. Synthetic benchmark scores are not real-world accuracy estimates; independent second-review remains pending.
 
@@ -37,15 +37,18 @@ I build and investigate software across mobile and backend layers, with practica
 
 My academic interests focus on **secure and dependable software systems**: software quality and verification, program analysis, formal methods, and trustworthy AI-enabled applications. I am interested in connecting rigorous computer science foundations with the practical engineering of systems that people can rely on.
 
-## Selected Work
+## Featured Engineering Work
+
+The research-stage static-analysis project is featured first, followed by academic, graduation, open-source, and computational work. Each entry links directly to its source repository and describes the implemented scope rather than planned functionality.
+
 
 | Project | Focus | Repository |
 |---|---|---|
+| **Software Reliability Lab** · Independent engineering study | Explainable Python AST analysis; four narrowly defined rules; 22 unit/CLI tests; reproducible benchmark and pinned-repository scan; CI evidence | [Study & source ↗](https://github.com/YousefAbaas/software-reliability-lab) |
 | **Aidora** · University project | Bilingual humanitarian platform; Flutter, Django REST, PostgreSQL, authentication and QR workflows | [Source ↗](https://github.com/YousefAbaas/Aidora) |
-| **YalaFix** · Graduation project | Home-maintenance platform; AI-assisted diagnosis and matching are in development | [Source ↗](https://github.com/YousefAbaas/YalaFix) |
+| **YalaFix** · Graduation project | Home-maintenance platform; Flutter and Django REST; authentication flows connected, remaining features in development | [Source ↗](https://github.com/YousefAbaas/YalaFix) |
 | **Besser-Bahn** · Open source | Flutter application engineering, live Deutsche Bahn API investigation, route-data validation and CI; [merged PR #1](https://github.com/YousefAbaas/Besser-Bahn/pull/1) · [merged PR #4](https://github.com/YousefAbaas/Besser-Bahn/pull/4) | [Source ↗](https://github.com/YousefAbaas/Besser-Bahn) |
 | **DNA Sequence Matching** · Coursework | Python, FASTA/FASTQ parsing, reverse complements and exact seed matching | [Source ↗](https://github.com/YousefAbaas/bioinformatics-sequence-matching) |
-| **Software Reliability Lab** · Independent engineering study | Python AST static analysis, four explainable rules, labelled benchmark and exploratory scans of pinned public repositories against Ruff and Bandit, unit tests and CI | [Study & source ↗](https://github.com/YousefAbaas/software-reliability-lab) |
 
 ## Academic Snapshot
 
