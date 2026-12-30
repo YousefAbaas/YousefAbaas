@@ -63,4 +63,4 @@ The next validation step is blinded independent review of the prepared file-rule
 
 This is a personal engineering study and research-stage prototype, not a peer-reviewed publication. AI-assisted tools supported selected implementation and editorial tasks. The applicant ran and checked the documented local workflows and is prepared to explain the implementation, evaluation design, results, and limitations.
 
-**Source and supporting material:** [Project repository](https://github.com/YousefAbaas/YousefAbaas/tree/main/research/software-reliability-lab) · [Study note](STUDY.md) · [Benchmark protocol](benchmark/README.md) · [Reproduced results](benchmark/REPRODUCED_RESULTS.md)
+**Source and supporting material:** [Project repository](https://github.com/YousefAbaas/software-reliability-lab) · [Study note](STUDY.md) · [Benchmark protocol](benchmark/README.md) · [Reproduced results](benchmark/REPRODUCED_RESULTS.md)

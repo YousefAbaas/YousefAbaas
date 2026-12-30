@@ -34,7 +34,7 @@
 
 ### Материалы для ознакомления
 
-- [Репозиторий и описание исследования](https://github.com/YousefAbaas/YousefAbaas/tree/main/research/software-reliability-lab)
+- [Репозиторий и описание исследования](https://github.com/YousefAbaas/software-reliability-lab)
 - [Краткая справка на русском языке](COMMITTEE_BRIEF_RU.md)
 - [Техническая справка на английском языке](COMMITTEE_BRIEF.md)
 - [Тезисы презентации и возможные вопросы](DEFENCE_NOTES.md)

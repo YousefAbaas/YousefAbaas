@@ -24,8 +24,8 @@ These mappings are benchmark-specific; they do not imply identical tool scope or
 ## Reproduce
 From the repository root:
 
-    python -m pip install -r research/software-reliability-lab/benchmark/requirements.txt
-    python research/software-reliability-lab/benchmark/run_benchmark.py
+    python -m pip install -r benchmark/requirements.txt
+    python benchmark/run_benchmark.py
 
 The script writes results.json and RESULTS.md beside itself. GitHub Actions runs the same command and uploads both result files as a build artifact. The latest reproduced outputs and their run provenance are summarized in REPRODUCED_RESULTS.md.
 
@@ -47,7 +47,7 @@ Ruff is invoked with an explicit rule selection and `--isolated`, so repository-
 
 Run it after installing the pinned requirements:
 
-    python research/software-reliability-lab/benchmark/scan_open_source.py
+    python benchmark/scan_open_source.py
 
 It writes OPEN_SOURCE_SCAN.json and OPEN_SOURCE_SCAN.md. The report includes exact commits, tool versions, per-rule finding counts, a small sample of findings, scan runtimes, and custom-analyser parse errors. Bandit categories without corresponding rules are marked N/A.
 

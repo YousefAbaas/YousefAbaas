@@ -34,7 +34,7 @@ The project materials document the research question, rule definitions, benchmar
 
 ### Relevant materials
 
-- [Project repository and study](https://github.com/YousefAbaas/YousefAbaas/tree/main/research/software-reliability-lab)
+- [Project repository and study](https://github.com/YousefAbaas/software-reliability-lab)
 - [Technical committee brief](COMMITTEE_BRIEF.md)
 - [Russian committee brief](COMMITTEE_BRIEF_RU.md)
 - [Presentation notes and likely questions](DEFENCE_NOTES.md)
