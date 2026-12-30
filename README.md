@@ -27,7 +27,7 @@
 
 - [Russian one-minute committee snapshot](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_SNAPSHOT_RU.md)
 - [English one-minute committee snapshot](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_SNAPSHOT.md)
-- [Technical brief and presentation notes](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_BRIEF.md) · [Q&A](research/software-reliability-lab/DEFENCE_NOTES.md)
+- [Technical brief and presentation notes](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_BRIEF.md) · [Q&A](https://github.com/YousefAbaas/software-reliability-lab/blob/main/DEFENCE_NOTES.md)
 
 ---
  
