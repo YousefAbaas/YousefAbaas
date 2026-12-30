@@ -15,6 +15,11 @@
 <h3 align="center">Informatics Engineering · Software Engineering &amp; Information Systems</h3>
 <p align="center">Homs University · Final year · Expected completion 2027</p>
 
+<p align="center">
+  <a href="https://github.com/YousefAbaas/software-reliability-lab/actions/workflows/tests.yml"><img src="https://github.com/YousefAbaas/software-reliability-lab/actions/workflows/tests.yml/badge.svg" alt="Software Reliability Lab verification"></a>
+  <a href="https://github.com/YousefAbaas/software-reliability-lab"><img src="https://img.shields.io/badge/Featured%20research-Software%20Reliability%20Lab-167d76?style=flat-square" alt="Featured research project"></a>
+</p>
+
 ---
 
 ## One-minute committee snapshot
@@ -27,7 +32,7 @@
 
 - [Russian one-minute committee snapshot](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_SNAPSHOT_RU.md)
 - [English one-minute committee snapshot](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_SNAPSHOT.md)
-- [Technical brief and presentation notes](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_BRIEF.md) · [Q&A](https://github.com/YousefAbaas/software-reliability-lab/blob/main/DEFENCE_NOTES.md)
+- [Technical brief](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_BRIEF.md) · [Research protocol](https://github.com/YousefAbaas/software-reliability-lab/blob/main/RESEARCH_PROTOCOL.md) · [Reproduced results](https://github.com/YousefAbaas/software-reliability-lab/blob/main/benchmark/REPRODUCED_RESULTS.md) · [Latest CI verification](https://github.com/YousefAbaas/software-reliability-lab/actions/runs/52851379720)
 
 ---
  
