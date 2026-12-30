@@ -25,9 +25,9 @@
 
 **Technical explanation and integrity:** Prepared to explain the design, benchmark scope, comparison with Ruff and Bandit, candidate findings, and limitations. Synthetic benchmark scores are not real-world accuracy estimates; independent second-review remains pending.
 
-- [Russian one-minute committee snapshot](research/software-reliability-lab/COMMITTEE_SNAPSHOT_RU.md)
-- [English one-minute committee snapshot](research/software-reliability-lab/COMMITTEE_SNAPSHOT.md)
-- [Technical brief and presentation notes](research/software-reliability-lab/COMMITTEE_BRIEF.md) · [Q&A](research/software-reliability-lab/DEFENCE_NOTES.md)
+- [Russian one-minute committee snapshot](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_SNAPSHOT_RU.md)
+- [English one-minute committee snapshot](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_SNAPSHOT.md)
+- [Technical brief and presentation notes](https://github.com/YousefAbaas/software-reliability-lab/blob/main/COMMITTEE_BRIEF.md) · [Q&A](research/software-reliability-lab/DEFENCE_NOTES.md)
 
 ---
  
@@ -45,7 +45,7 @@ My academic interests focus on **secure and dependable software systems**: softw
 | **YalaFix** · Graduation project | Home-maintenance platform; AI-assisted diagnosis and matching are in development | [Source ↗](https://github.com/YousefAbaas/YalaFix) |
 | **Besser-Bahn** · Open source | Flutter application engineering, live Deutsche Bahn API investigation, route-data validation and CI; [merged PR #1](https://github.com/YousefAbaas/Besser-Bahn/pull/1) · [merged PR #4](https://github.com/YousefAbaas/Besser-Bahn/pull/4) | [Source ↗](https://github.com/YousefAbaas/Besser-Bahn) |
 | **DNA Sequence Matching** · Coursework | Python, FASTA/FASTQ parsing, reverse complements and exact seed matching | [Source ↗](https://github.com/YousefAbaas/bioinformatics-sequence-matching) |
-| **Software Reliability Lab** · Independent engineering study | Python AST static analysis, four explainable rules, labelled benchmark and exploratory scans of pinned public repositories against Ruff and Bandit, unit tests and CI | [Study & source ↗](research/software-reliability-lab/) |
+| **Software Reliability Lab** · Independent engineering study | Python AST static analysis, four explainable rules, labelled benchmark and exploratory scans of pinned public repositories against Ruff and Bandit, unit tests and CI | [Study & source ↗](https://github.com/YousefAbaas/software-reliability-lab) |
 
 ## Academic Snapshot
 
